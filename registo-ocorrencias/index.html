@@ -874,6 +874,8 @@ details.relgrp>summary{cursor:pointer;list-style:none;font-size:14.5px}details.r
 .posto-ic{width:22px;height:22px;border-radius:50%;background:#12345a;color:#fff;border:2px solid #fff;box-shadow:0 0 0 1px #12345a;font:800 12px/18px system-ui;text-align:center}
 .meio-ic{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#1f6fb2;color:#fff;border:1px solid #fff;border-radius:4px;padding:1px 5px;font:700 11px/15px system-ui;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .meio-ic.aus{opacity:.55}
+.pt-arr{outline:3px solid #d98200;outline-offset:1px;border-radius:4px;cursor:grab;touch-action:none}
+.pt-circ{width:16px;height:16px;border-radius:50%;border:3px solid #d98200;box-shadow:0 0 0 1px #fff;cursor:grab;touch-action:none}
 .cam-barra{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
 .cam-chip{border:1px solid var(--border);background:var(--surface,#fff);color:inherit;border-radius:999px;padding:4px 11px;font:600 12px/18px system-ui;cursor:pointer;opacity:.75}
 .cam-chip::before{content:'○ '}
@@ -927,7 +929,7 @@ details.relgrp>summary{cursor:pointer;list-style:none;font-size:14.5px}details.r
 /* =========================================================================
    Braga - Eventos - Safety & Security · aplicação autónoma (funciona sem ligação)
    ========================================================================= */
-const VERSAO = '1.3.1';
+const VERSAO = '1.3.2';
 const ICONE = 'data:image/png;base64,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';
 const LIVRE = 'Disponível';
 
@@ -1051,7 +1053,7 @@ function configPadrao(){
     mapa: { fundo:'esri', urlCustom:'', atribCustom:'', centro:null, zoom:16, v2:true, v3:true }, camadas: []
   };
 }
-const PERMS = [['config','Configurar'],['abrir','Abrir ocorrências'],['ident','Identificação e local'],['meios','Meios'],['vitima','Vítima e destino'],['regPMA','Registo no PMA'],['encerrar','Encerrar'],['fita','Fita de tempo'],['achados','Achados'],['relatorio','Relatório final'],['moverMeios','Mover meios no mapa'],['eliminar','Eliminar']];
+const PERMS = [['config','Configurar'],['abrir','Abrir ocorrências'],['ident','Identificação e local'],['meios','Meios'],['vitima','Vítima e destino'],['regPMA','Registo no PMA'],['encerrar','Encerrar'],['fita','Fita de tempo'],['achados','Achados'],['relatorio','Relatório final'],['moverMeios','Mover meios e pontos no mapa'],['eliminar','Eliminar']];
 function perfisPadrao(c){
   const todos = PERMS.map(p => p[0]);
   const P = (id, nome, pma, l) => ({ id, nome, pma: pma || '', ...Object.fromEntries(todos.map(k => [k, l.includes(k)])) });
@@ -1307,18 +1309,29 @@ const CtlVista = window.L ? L.Control.extend({
 function defFundo(){ if (S.vistaSat) return FUNDOS.orto; const m = { ...C().mapa }; if (S.fundoAlt) m.fundo = S.fundoAlt; if (m.fundo === 'custom') return m.urlCustom ? { u:m.urlCustom, a:m.atribCustom || '', max:20 } : null; return FUNDOS[m.fundo]?.u ? FUNDOS[m.fundo] : null; }
 function camadaFundo(){ const f = defFundo(); if (!f || !CamadaCache) return null; return new CamadaCache(f.u, { attribution: f.a, maxZoom: 21, maxNativeZoom: f.max || 19, subdomains: 'abcd', crossOrigin: true }); }
 function estiloKML(c, i){ return (c.estilos && c.estilos[i]) || {}; }
-function camadaKML(c){
-  const g = L.featureGroup();
-  for (const f of c.feats){
+function ultimosMovPontos(){
+  const u = new Map();
+  for (const r of lista('fita')) if (r.tipo === 'posPonto' && r.camada && r.lat != null){ const k = r.camada + '#' + r.fi; const a = u.get(k); if (!a || (r.quando || 0) > (a.quando || 0)) u.set(k, r); }
+  return u;
+}
+function camadaKML(c, mover, mov){
+  const g = L.featureGroup(); mov = mov || ultimosMovPontos();
+  c.feats.forEach((f, fi) => {
     const s = estiloKML(c, f.s); let l;
     if (f.t === 'pt'){
-      if (s.icone){ const z = Math.round(24 * (s.esc || 1)); l = L.marker(f.c, { icon: L.icon({ iconUrl: s.icone, iconSize:[z,z], iconAnchor:[z/2,z/2] }), keyboard:false }); }
-      else l = L.circleMarker(f.c, { radius:5, color: s.cor || '#3388ff', weight:2, fillOpacity:.8 });
-    } else if (f.t === 'ln') l = L.polyline(f.c, { color: s.cor || '#3388ff', weight: s.larg || 2, opacity: s.op ?? 1, interactive: !!f.n });
-    else l = L.polygon(f.c, { color: s.cor || '#3388ff', weight: s.larg ?? 1, opacity: s.op ?? 1, fillColor: s.preench || s.cor || '#3388ff', fillOpacity: s.fill === false ? 0 : (s.opP ?? .25), interactive: !!f.n });
-    if (f.n) l.bindTooltip(esc(f.n), { sticky: f.t !== 'pt' });
+      const r = mov.get(c.id + '#' + fi), ll = r ? [r.lat, r.lng] : f.c;
+      if (s.icone){ const z = Math.round(24 * (s.esc || 1)); l = L.marker(ll, { icon: L.icon({ iconUrl: s.icone, iconSize:[z,z], iconAnchor:[z/2,z/2], className: mover ? 'pt-arr' : '' }), keyboard:false, draggable: !!mover, autoPan: true, zIndexOffset: mover ? 800 : 0 }); }
+      else if (mover) l = L.marker(ll, { icon: L.divIcon({ className:'', html:`<div class="pt-circ" style="background:${esc(s.cor || '#3388ff')}"></div>`, iconSize:[16,16], iconAnchor:[8,8] }), draggable: true, autoPan: true, zIndexOffset: 800 });
+      else l = L.circleMarker(ll, { radius:5, color: s.cor || '#3388ff', weight:2, fillOpacity:.8 });
+      if (mover) l.on('dragend', e => pedirMoverPonto(c, fi, e.target.getLatLng(), ll, () => e.target.setLatLng(ll)));
+      if (f.n || r) l.bindTooltip(esc(f.n || 'Ponto') + (r ? `<br><span class="small">Movido às ${esc(r.hora)} por ${esc(r.registadoPor || r._by || '')}</span>` : ''));
+    } else {
+      if (f.t === 'ln') l = L.polyline(f.c, { color: s.cor || '#3388ff', weight: s.larg || 2, opacity: s.op ?? 1, interactive: !!f.n && !mover });
+      else l = L.polygon(f.c, { color: s.cor || '#3388ff', weight: s.larg ?? 1, opacity: s.op ?? 1, fillColor: s.preench || s.cor || '#3388ff', fillOpacity: s.fill === false ? 0 : (s.opP ?? .25), interactive: !!f.n && !mover });
+      if (f.n) l.bindTooltip(esc(f.n), { sticky: true });
+    }
     g.addLayer(l);
-  }
+  });
   return g;
 }
 function limitesEvento(){
@@ -1326,6 +1339,19 @@ function limitesEvento(){
   for (const c of C().camadas) if (!c.grelha) for (const f of c.feats){ if (f.t === 'pt') b.extend(f.c); else for (const p of (f.t === 'pg' ? f.c[0] : f.c)) b.extend(p); }
   for (const l of C().locais) if (l.lat != null && l.lng != null) b.extend([l.lat, l.lng]);
   return b;
+}
+/* tipo de meio que não existe na tabela, mas que corresponde a um único tipo que o contém e cujo resto está no indicativo
+   (ex.: «Posto Médico Avançado» no meio «PMA PRAÇA» → «Posto Médico Avançado - Praça») */
+function sugestoesTipo(meios){
+  const tipos = C().tiposMeio.map(t => t.tipo);
+  const out = [];
+  for (const m of meios){
+    const base = chaveNome(m.tipo); if (!base) continue;
+    const ind = chaveNome(m.indicativo + ' ' + (m.entidade || ''));
+    const c = tipos.filter(t => { const k = chaveNome(t); if (!k.startsWith(base) || k === base) return false; const resto = k.slice(base.length).trim().split(' ').filter(Boolean); return resto.length && resto.every(w => ind.split(' ').includes(w)); });
+    if (c.length === 1) out.push([m, c[0]]);
+  }
+  return out;
 }
 function chaveCam(){ return 'ro.cam.' + (S.ev?.id || ''); }
 function visCam(k, def){
@@ -1348,7 +1374,8 @@ function criarMapa(box, chave){
   if (CtlVista){ map._vistaCtl = new CtlVista(); map._vistaCtl.addTo(map); }
   aplicarFundo(map);
   map._sob = {}; map._cams = {};
-  for (const c of C().camadas){ const g = camadaKML(c); map._sob[c.nome] = g; map._cams['k:' + c.id] = g; if (visCam('k:' + c.id, c.visivel)) g.addTo(map); }
+  const moverPt = chave === 'mapa' && S.moverMeios && pode('moverMeios'), movPt = ultimosMovPontos();
+  for (const c of C().camadas){ const g = camadaKML(c, moverPt, movPt); map._sob[c.nome] = g; map._cams['k:' + c.id] = g; if (visCam('k:' + c.id, c.visivel)) g.addTo(map); }
   const v = S.mapView[chave], m = C().mapa;
   if (v) map.setView(v.c, v.z);
   else if (m.centro) map.setView(m.centro, m.zoom || 16);
@@ -1389,13 +1416,13 @@ function descreverPonto(lat, lng){
   const setor = setorPorPonto(lat, lng);
   return [best && d <= 150 ? `junto de «${best.nome}»` : `o ponto ${lat.toFixed(5)}, ${lng.toFixed(5)}`, setor ? 'setor ' + setor : ''].filter(Boolean).join(', ');
 }
-function pedirMoverMeio(m, ll, reverter){
+function pedirMover({ titulo, sub, ant, campos, rotulo }, ll, reverter){
   if (!pode('moverMeios')){ reverter && reverter(); return; }
   const lat = Math.round(ll.lat * 1e6) / 1e6, lng = Math.round(ll.lng * 1e6) / 1e6;
-  const ant = posMeio(m), destino = descreverPonto(lat, lng);
+  const destino = descreverPonto(lat, lng);
   let feito = false;
-  const md = abrirModal({ titulo: 'Mover ' + esc(m.indicativo), tam: 'sm',
-    corpo: `<p style="margin-top:0">Mover <b>${esc(m.indicativo)}</b>${m.entidade ? ' (' + esc(m.entidade) + ')' : ''} para ${esc(destino)}?</p>
+  const md = abrirModal({ titulo: 'Mover ' + esc(titulo), tam: 'sm',
+    corpo: `<p style="margin-top:0">Mover <b>${esc(titulo)}</b>${sub ? ' (' + esc(sub) + ')' : ''} para ${esc(destino)}?</p>
       ${ant ? `<p class="small muted">Posição anterior: ${esc(descreverPonto(ant[0], ant[1]))}.</p>` : ''}
       <label class="f"><span>Motivo (opcional)</span><input class="inp" name="motivo" placeholder="ex.: novo local estratégico de estacionamento"></label>
       <p class="small muted" style="margin-bottom:0">A mudança fica registada na fita de tempo, com a hora e o seu nome, e passa aos outros postos na sincronização.</p>`,
@@ -1406,11 +1433,18 @@ function pedirMoverMeio(m, ll, reverter){
     feito = true;
     const motivo = md.querySelector('[name=motivo]').value.trim();
     gravar('fita', { data: hojeISO(), hora: agoraHM(), num: proximoSeq('fita'), emissor: S.user.posto || perfilU().nome, recetor: '',
-      mensagem: `Meio ${m.indicativo} reposicionado para ${destino}${ant ? ' (antes: ' + descreverPonto(ant[0], ant[1]) + ')' : ''}.${motivo ? ' Motivo: ' + motivo + '.' : ''}`,
-      acao: '', ocorrencia: '', registadoPor: S.user.nome, tipo: 'posMeio', meio: m.indicativo, lat, lng, quando: now() });
-    fecharModal(); S.posMeio = ''; toast(`${m.indicativo} movido e registado na fita de tempo.`);
+      mensagem: `${rotulo} reposicionado para ${destino}${ant ? ' (antes: ' + descreverPonto(ant[0], ant[1]) + ')' : ''}.${motivo ? ' Motivo: ' + motivo + '.' : ''}`,
+      acao: '', ocorrencia: '', registadoPor: S.user.nome, ...campos, lat, lng, quando: now() });
+    fecharModal(); S.posMeio = ''; toast(`${titulo} movido e registado na fita de tempo.`);
     redesenharMain();
   };
+}
+function pedirMoverMeio(m, ll, reverter){
+  pedirMover({ titulo: m.indicativo, sub: m.entidade, ant: posMeio(m), campos: { tipo: 'posMeio', meio: m.indicativo }, rotulo: 'Meio ' + m.indicativo }, ll, reverter);
+}
+function pedirMoverPonto(c, fi, ll, ant, reverter){
+  const f = c.feats[fi], nome = f.n || 'Ponto sem nome';
+  pedirMover({ titulo: nome, sub: 'camada ' + c.nome, ant, campos: { tipo: 'posPonto', camada: c.id, fi, ponto: f.n || '' }, rotulo: `Ponto «${nome}» (camada ${c.nome})` }, ll, reverter);
 }
 function marcadoresOc(map, lista){
   const g = L.layerGroup().addTo(map), d = D();
@@ -1686,11 +1720,11 @@ function vMapa(){
         <div class="small muted" style="margin-top:8px">${lista.length - sem.length} de ${lista.length} ocorrência(s) com localização.</div>
         ${sem.length ? `<div style="margin-top:6px"><span class="small muted">Sem localização:</span> ${sem.slice(0,24).map(o => `<button class="btn sm" data-a="abrirOc" data-id="${o.id}">${esc(o.num)}</button>`).join(' ')}${sem.length > 24 ? ' …' : ''}</div>` : ''}
       </div>
-      ${pode('moverMeios') && cfg.meios.length ? `<div class="card"><h3>Meios</h3>
-        <button class="btn sm ${S.moverMeios ? 'pri' : ''}" data-a="moverMeiosToggle">${S.moverMeios ? 'Terminar' : 'Mover meios no mapa'}</button>
-        ${S.moverMeios ? `<div class="alert blue small" style="margin-top:8px">Arraste um meio para a nova posição e confirme. No telemóvel, toque no meio, mantenha o dedo e arraste.</div>
+      ${pode('moverMeios') && (cfg.meios.length || cfg.camadas.some(c => c.feats.some(f => f.t === 'pt'))) ? `<div class="card"><h3>Mover meios e pontos</h3>
+        <button class="btn sm ${S.moverMeios ? 'pri' : ''}" data-a="moverMeiosToggle">${S.moverMeios ? 'Terminar' : 'Mover meios e pontos no mapa'}</button>
+        ${S.moverMeios ? `<div class="alert blue small" style="margin-top:8px">Arraste para a nova posição um meio ou um ponto das camadas KML/KMZ (as camadas têm de estar ligadas) e confirme. No telemóvel, toque, mantenha o dedo e arraste.</div>
         <label class="f" style="margin-top:8px"><span>Ou colocar um meio tocando no mapa</span><select class="inp" data-a2="posMeio">${opts([{v:'',l:'— escolher meio —'}, ...cfg.meios.filter(m => m.presente).map(m => ({ v:m.indicativo, l:(posMeio(m) ? '✓ ' : '· ') + m.indicativo + (m.entidade ? ' · ' + m.entidade : '') }))], S.posMeio || '', false)}</select></label>
-        ${S.posMeio ? '<div class="alert blue small" style="margin-top:8px">Toque no mapa onde fica «' + esc(S.posMeio) + '».</div>' : ''}` : '<div class="small muted" style="margin-top:6px">Para mudar o local de estacionamento de um meio durante o evento. Cada mudança fica na fita de tempo.</div>'}
+        ${S.posMeio ? '<div class="alert blue small" style="margin-top:8px">Toque no mapa onde fica «' + esc(S.posMeio) + '».</div>' : ''}` : '<div class="small muted" style="margin-top:6px">Para mudar durante o evento a posição de um meio ou de um ponto de uma camada KML/KMZ (ex.: local de estacionamento). Cada mudança fica na fita de tempo.</div>'}
       </div>` : ''}
       ${adm ? `<div class="card"><h3>Posicionar locais</h3>
         <div class="small muted" style="margin-bottom:6px">${comPos} de ${cfg.locais.length} locais com posição. Escolha um local e clique no mapa: as ocorrências nesse local passam a ficar georreferenciadas automaticamente.</div>
@@ -2131,7 +2165,7 @@ function vPainel(){
   </div>
   <div class="grid" style="margin-top:14px">
     <div class="card"><div class="row between" style="margin-bottom:8px"><h3 style="margin:0">Ponto de situação dos meios</h3><span class="small muted">empenhados: <b>${emp}</b> · disponíveis: <b>${pres.length - emp}</b></span></div>
-      ${semTipo.length ? `<div class="alert" style="margin-bottom:8px">${semTipo.length} meio(s) com «Tipo de meio» que não consta da tabela de grupos: ${semTipo.map(m => esc(m.indicativo)).join(', ')}.</div>` : ''}
+      ${semTipo.length ? (() => { const sug = sugestoesTipo(semTipo); return `<div class="alert" style="margin-bottom:8px">${semTipo.length === 1 ? '1 meio tem' : semTipo.length + ' meios têm'} um «Tipo de meio» que não consta da tabela de grupos: ${semTipo.map(m => esc(m.indicativo) + ' (' + esc(m.tipo || 'sem tipo') + ')').join(', ')}.${sug.length && pode('config') ? ` Sugestão: ${sug.map(([m, t]) => esc(m.indicativo) + ' → «' + esc(t) + '»').join('; ')}. <button class="btn sm pri" data-a="corrigirTipos" style="margin-left:6px">Corrigir</button>` : ' Corrija em Configuração › Meios afetos ou acrescente o tipo em Configuração › Tipos de meio e grupos.'}</div>`; })() : ''}
       ${gHtml || '<div class="empty">Sem meios marcados como presentes. Defina-os em Configuração › Meios afetos.</div>'}
       <div class="row small muted" style="margin-top:8px;gap:12px">${['Disponível','A caminho','No local','Evac','Empenhado'].map(s => badge(s, clsSit(s))).join('')}</div>
     </div>
@@ -2922,6 +2956,7 @@ const ACOES = {
   cfgLimparCache: async () => { if (!await confirmar('Apagar os mosaicos de mapa guardados neste navegador?', 'Apagar')) return; await tileLimpar(); infoCache(); },
   importarCamada: () => importarCamada(),
   importarPosicoes: () => importarPosicoes(),
+  corrigirTipos: () => { const sug = sugestoesTipo(C().meios.filter(m => m.presente && grupoDoMeio(m) === null)); for (const [m, t] of sug) m.tipo = t; if (sug.length){ marcarCfg(); toast(sug.length === 1 ? 'Tipo de meio corrigido.' : sug.length + ' tipos de meio corrigidos.'); render(); } },
   camToggle: b => setCam(b.dataset.k, !b.classList.contains('on')),
   moverMeiosToggle: () => { S.moverMeios = !S.moverMeios; S.posMeio = ''; if (S.moverMeios) S.posLocal = ''; redesenharMain(); },
   exportarPosicoes: () => exportarPosicoes(),
