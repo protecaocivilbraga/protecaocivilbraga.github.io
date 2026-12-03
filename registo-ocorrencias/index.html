@@ -939,7 +939,7 @@ details.relgrp>summary{cursor:pointer;list-style:none;font-size:14.5px}details.r
 /* =========================================================================
    Braga - Eventos - Safety & Security · aplicação autónoma (funciona sem ligação)
    ========================================================================= */
-const VERSAO = '1.4';
+const VERSAO = '1.4.1';
 const ICONE = 'data:image/png;base64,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';
 const LIVRE = 'Disponível';
 
@@ -1009,7 +1009,63 @@ const SHA = (() => {
     return H.map(x => (x>>>0).toString(16).padStart(8,'0')).join('');
   };
 })();
-const hashPw = (salt, pw) => SHA(salt + ':' + pw);
+/* PBKDF2-HMAC-SHA256 em JavaScript puro (funciona também em http:// na rede local, onde o crypto.subtle não existe) */
+const pbkdf2Hex = (() => {
+  const K = Uint32Array.from([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  const IV = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const W = new Uint32Array(64);
+  function comp(H, M){
+    for (let t = 0; t < 16; t++) W[t] = M[t];
+    for (let t = 16; t < 64; t++){ const a = W[t-15], b = W[t-2];
+      W[t] = (W[t-16] + (((a>>>7)|(a<<25)) ^ ((a>>>18)|(a<<14)) ^ (a>>>3)) + W[t-7] + (((b>>>17)|(b<<15)) ^ ((b>>>19)|(b<<13)) ^ (b>>>10))) | 0; }
+    let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (let t = 0; t < 64; t++){
+      const t1 = (h + (((e>>>6)|(e<<26)) ^ ((e>>>11)|(e<<21)) ^ ((e>>>25)|(e<<7))) + ((e & f) ^ (~e & g)) + K[t] + W[t]) | 0;
+      const t2 = ((((a>>>2)|(a<<30)) ^ ((a>>>13)|(a<<19)) ^ ((a>>>22)|(a<<10))) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] = (H[0]+a)|0; H[1] = (H[1]+b)|0; H[2] = (H[2]+c)|0; H[3] = (H[3]+d)|0; H[4] = (H[4]+e)|0; H[5] = (H[5]+f)|0; H[6] = (H[6]+g)|0; H[7] = (H[7]+h)|0;
+  }
+  function hashBytes(H, bytes, antes){
+    const nb = Math.ceil((bytes.length + 9) / 64), buf = new Uint8Array(nb * 64); buf.set(bytes); buf[bytes.length] = 0x80;
+    const dv = new DataView(buf.buffer), bits = (antes + bytes.length) * 8;
+    dv.setUint32(buf.length - 4, bits >>> 0); dv.setUint32(buf.length - 8, Math.floor(bits / 4294967296));
+    const M = new Uint32Array(16);
+    for (let i = 0; i < nb; i++){ for (let j = 0; j < 16; j++) M[j] = dv.getUint32(i * 64 + j * 4); comp(H, M); }
+    return H;
+  }
+  const bytesDe = H => { const o = new Uint8Array(32), dv = new DataView(o.buffer); for (let i = 0; i < 8; i++) dv.setUint32(i * 4, H[i]); return o; };
+  const palavras = b => { const dv = new DataView(b.buffer, b.byteOffset, 64), M = new Uint32Array(16); for (let j = 0; j < 16; j++) M[j] = dv.getUint32(j * 4); return M; };
+  return function(pw, sal, iter){
+    const enc = new TextEncoder(); let k = enc.encode(String(pw));
+    if (k.length > 64) k = bytesDe(hashBytes(Uint32Array.from(IV), k, 0));
+    const kb = new Uint8Array(64); kb.set(k);
+    const ip = new Uint8Array(64), op = new Uint8Array(64); for (let i = 0; i < 64; i++){ ip[i] = kb[i] ^ 0x36; op[i] = kb[i] ^ 0x5c; }
+    const IH = Uint32Array.from(IV); comp(IH, palavras(ip));
+    const OH = Uint32Array.from(IV); comp(OH, palavras(op));
+    const s = enc.encode(String(sal)), msg = new Uint8Array(s.length + 4); msg.set(s); msg[s.length + 3] = 1;
+    const U = hashBytes(Uint32Array.from(OH), bytesDe(hashBytes(Uint32Array.from(IH), msg, 64)), 64);
+    const T = Uint32Array.from(U), M = new Uint32Array(16), H = new Uint32Array(8);
+    M[8] = 0x80000000; M[15] = 768;
+    for (let i = 1; i < iter; i++){
+      for (let j = 0; j < 8; j++) M[j] = U[j];
+      H.set(IH); comp(H, M);
+      for (let j = 0; j < 8; j++) M[j] = H[j];
+      H.set(OH); comp(H, M);
+      for (let j = 0; j < 8; j++){ U[j] = H[j]; T[j] ^= H[j]; }
+    }
+    return Array.from(T, x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+  };
+})();
+const ITER_PW = 100000;
+const hashLegado = (salt, pw) => SHA(salt + ':' + pw);
+const hashPw = (salt, pw) => 'p2$' + ITER_PW + '$' + pbkdf2Hex(pw, salt, ITER_PW);
+function verificaPw(salt, hash, pw){
+  if (!hash) return false;
+  hash = String(hash);
+  if (hash.startsWith('p2$')){ const [, it, hx] = hash.split('$'); return pbkdf2Hex(pw, salt, Number(it)) === hx; }
+  return hashLegado(salt, pw) === hash;
+}
 /* código de recuperação: dado uma vez ao criar o evento; só se guarda o hash */
 function gerarCodigo(){ const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = new Uint8Array(16); crypto.getRandomValues(r); return [...r].map(x => A[x % A.length]).join('').match(/.{4}/g).join('-'); }
 const normCodigo = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -1822,6 +1878,18 @@ function setSyncEstado(cls, txt){
 }
 /* sessão no servidor: o servidor verifica o utilizador e a palavra-passe e devolve uma senha temporária (24 h).
    A palavra-passe fica só na memória desta sessão, para renovar a senha quando a ligação voltar. */
+function manterHashes(novo, antigo){
+  for (const u of (novo && novo.utilizadores) || []){
+    if (u.hash) continue;
+    const a = ((antigo && antigo.utilizadores) || []).find(x => x.id === u.id && x.login === u.login);
+    if (a && a.hash && (a.pwU || 0) === (u.pwU || 0)){ u.salt = a.salt; u.hash = a.hash; }
+  }
+}
+function guardarHashServidor(ev, j){
+  const x = j && j.utilizador; if (!x) return;
+  const u = ev.config.utilizadores.find(y => y.login === x.login); if (!u) return;
+  u.salt = x.salt; u.hash = x.hash; if (x.pwU) u.pwU = x.pwU; delete u.temPw; guardar();
+}
 async function loginServidor(ev, login, pw){
   const url = ev.sync.url.replace(/\/+$/, '');
   const r = await fetch(url + '/api/login', { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' },
@@ -1829,7 +1897,7 @@ async function loginServidor(ev, login, pw){
   const j = await r.json().catch(() => ({}));
   if (r.status === 404 && /ainda não tem utilizadores/.test(j.erro || '')) return null;
   if (!r.ok) throw new Error(j.erro || ('HTTP ' + r.status));
-  ev.sync.token = j.token; guardar(); return j.token;
+  ev.sync.token = j.token; guardarHashServidor(ev, j); guardar(); return j.token;
 }
 function pedirPwServidor(){
   if (S.pedidoPw || !S.user || MODAIS.length) return; S.pedidoPw = true;
@@ -1850,7 +1918,7 @@ async function sincronizar(manual, repetir){
   try {
     const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 15000);
     const r = await fetch(url + '/api/sync', { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, signal: ctl.signal,
-      body: JSON.stringify({ evento: ev.id, nome: ev.config.evento.nome, chave: ev.sync.chave || '', token: ev.sync.token || '', desde: ev.sync.rev || 0, registos, config: cfgEnv }) });
+      body: JSON.stringify({ evento: ev.id, nome: ev.config.evento.nome, chave: ev.sync.chave || '', token: ev.sync.token || '', cred: !ev.sync.token && S.cred && S.cred.ev === ev.id ? { login: S.cred.login, pw: S.cred.pw } : undefined, desde: ev.sync.rev || 0, registos, config: cfgEnv }) });
     clearTimeout(to);
     const j = await r.json().catch(() => ({}));
     if (r.status === 401 && j.login){
@@ -1867,7 +1935,8 @@ async function sincronizar(manual, repetir){
     }
     for (const { col, rec } of registos){ const k = col+':'+rec.id; if (ev.pend[k] && ev.pend[k] <= t0) delete ev.pend[k]; }
     if (cfgEnv && ev.cfgU === cfgEnv._u) ev.cfgDirty = false;
-    if (j.config && j.config._u > ev.cfgU && !ev.cfgDirty){ ev.config = completarConfig(j.config.data); ev.cfgU = j.config._u; mud = true; refrescarUser(); }
+    if (j.token) ev.sync.token = j.token;
+    if (j.config && j.config._u > ev.cfgU && !ev.cfgDirty){ manterHashes(j.config.data, ev.config); ev.config = completarConfig(j.config.data); ev.cfgU = j.config._u; mud = true; refrescarUser(); }
     ev.sync.rev = j.rev || ev.sync.rev; ev.sync.ultima = now();
     guardar();
     setSyncEstado('ok', 'Sincronizado ' + agoraHM());
@@ -2968,14 +3037,14 @@ function gravarCfg(){
     for (const r of rows){
       r.login = r.login.trim().toLowerCase();
       if (logins.has(r.login)){ toast('Utilizador repetido: '+r.login, true); return; } logins.add(r.login);
-      if (!r.hash && !r.pw){ toast('Defina a palavra-passe de '+r.login+'.', true); return; }
+      if (!r.hash && !r.pw && !r.temPw){ toast('Defina a palavra-passe de '+r.login+'.', true); return; }
       if (r.pw && r.pw.length < 4){ toast('A palavra-passe de '+r.login+' tem de ter pelo menos 4 caracteres.', true); return; }
       if (!cfg.perfis.some(p => p.id === r.perfil)){ toast('Escolha o perfil de '+r.login+'.', true); return; }
       if (cfg.perfis.find(p => p.id === r.perfil)?.soTerreno && !r.meio){ toast('Indique o meio da conta de equipa '+r.login+'.', true); return; }
     }
     if (!rows.some(r => cfg.perfis.find(p => p.id === r.perfil)?.config)){ toast('Tem de existir pelo menos um utilizador com permissão para configurar.', true); return; }
     cfg.utilizadores = rows.map(r => { const u = { id: r.id || uid(), nome: r.nome || r.login, login: r.login, perfil: r.perfil, posto: r.posto || '', meio: r.meio || '' };
-      if (r.pw){ u.salt = uid(); u.hash = hashPw(u.salt, r.pw); } else { u.salt = r.salt; u.hash = r.hash; } return u; });
+      if (r.pw){ u.salt = uid(); u.hash = hashPw(u.salt, r.pw); u.pwU = now(); } else { u.salt = r.salt; u.hash = r.hash; if (r.pwU) u.pwU = r.pwU; if (r.temPw && !r.hash) u.temPw = true; } return u; });
     S.cfgEd = null; refrescarUser();
   } else if (sec.simples){
     const l = S.cfgEd.rows.map(r => String(r.v ?? '').trim()).filter(Boolean);
@@ -3179,7 +3248,7 @@ async function dialogoNovoEvento(aPartir){
     if (!aPartir){
       const salt = uid(), login = v.alogin.trim().toLowerCase();
       cfg.utilizadores = (cfg.utilizadores || []).filter(u => u.login !== login);
-      cfg.utilizadores.unshift({ id: uid(), nome: v.anome || login, login, perfil: idPerfilAdmin(cfg), posto: cfg.postos[0]?.nome || '', salt, hash: hashPw(salt, v.apw) });
+      cfg.utilizadores.unshift({ id: uid(), nome: v.anome || login, login, perfil: idPerfilAdmin(cfg), posto: cfg.postos[0]?.nome || '', salt, hash: hashPw(salt, v.apw), pwU: now() });
     }
     const codNovo = aPartir ? null : definirCodigo(cfg);
     const ev = novoEstadoEvento(uid(), cfg);
@@ -3218,7 +3287,7 @@ function dialogoServidor(){
         if (!ok){ if (!login) box.insertAdjacentHTML('afterbegin', '<div class="alert small">Este evento pede utilizador e palavra-passe.</div>'); return; }
         await guardarJa(); fecharModal(); S.user = null; S.ws = false;
         const u = login && C().utilizadores.find(x => x.login === login);
-        if (u && hashPw(u.salt, v.pw) === u.hash){ entrarComo(u); return; }
+        if (u && verificaPw(u.salt, u.hash, v.pw)){ entrarComo(u); return; }
         render();
       };
     } catch(e){ box.innerHTML = `<div class="alert red">Não foi possível contactar o servidor: ${esc(e.message)}</div>`; }
@@ -3848,7 +3917,7 @@ function dialogoRecuperar(){
   let falhas = 0;
   m.querySelector('#recOk').onclick = () => {
     const v = valForm(m.querySelector('form'));
-    const ok = temCod ? hashPw(cfg.recuperacao.salt, normCodigo(v.codigo)) === cfg.recuperacao.hash : v.nomeEv === cfg.evento.nome;
+    const ok = temCod ? verificaPw(cfg.recuperacao.salt, cfg.recuperacao.hash, normCodigo(v.codigo)) : v.nomeEv === cfg.evento.nome;
     if (!ok){ falhas++; m.querySelector('#recErr').innerHTML = `<div class="alert red">${temCod ? 'Código incorreto.' : 'O nome não corresponde.'}</div>`; if (falhas >= 5){ fecharModal(); toast('Demasiadas tentativas. Volte a tentar mais tarde.', true); } return; }
     fecharModal(); passoNovaPw(temCod ? 'código de recuperação' : 'confirmação local do nome do evento');
   };
@@ -3874,7 +3943,7 @@ function passoNovaPw(via){
       if (cfg.utilizadores.some(x => x.login === login)){ toast('Esse utilizador já existe.', true); return; }
       u = { id: uid(), nome: v.nome || login, login, perfil: idPerfilAdmin(cfg), posto: cfg.postos[0]?.nome || '' }; cfg.utilizadores.push(u);
     }
-    u.salt = uid(); u.hash = hashPw(u.salt, v.pw);
+    u.salt = uid(); u.hash = hashPw(u.salt, v.pw); u.pwU = now(); delete u.temPw;
     const cod = definirCodigo(cfg);
     marcarCfg(); fecharModal();
     entrarComo(u);
@@ -3921,13 +3990,15 @@ document.addEventListener('submit', async e => {
   const v = valForm(f);
   if (tipo === 'login'){
     const u = C().utilizadores.find(x => x.login === v.login.trim().toLowerCase());
-    if (!u || hashPw(u.salt, v.pw) !== u.hash){ $('#loginErr').innerHTML = '<div class="alert red">Utilizador ou palavra-passe incorretos.</div>'; return; }
+    let ok = !!u && verificaPw(u.salt, u.hash, v.pw);
+    if (!ok && u && S.ev.sync?.url){ try { $('#loginErr').innerHTML = '<div class="small muted">A confirmar no servidor…</div>'; await loginServidor(S.ev, u.login, v.pw); ok = verificaPw(u.salt, u.hash, v.pw); } catch(e){} }
+    if (!ok){ $('#loginErr').innerHTML = '<div class="alert red">Utilizador ou palavra-passe incorretos.' + (u && !u.hash && u.temPw ? ' Neste posto, a primeira entrada desta conta tem de ser feita com ligação ao servidor.' : '') + '</div>'; return; }
     S.cred = { ev: S.ev.id, login: u.login, pw: v.pw }; S.pedidoPw = false;
     if (S.ev.sync?.url) loginServidor(S.ev, u.login, v.pw).catch(() => {});
     entrarComo(u);
   } else if (tipo === 'primeiroAdmin'){
     if (v.pw.length < 4){ toast('A palavra-passe tem de ter pelo menos 4 caracteres.', true); return; }
-    const salt = uid(), u = { id: uid(), nome: v.nome, login: v.login.trim().toLowerCase(), perfil: idPerfilAdmin(C()), posto: v.posto, salt, hash: hashPw(salt, v.pw) };
+    const salt = uid(), u = { id: uid(), nome: v.nome, login: v.login.trim().toLowerCase(), perfil: idPerfilAdmin(C()), posto: v.posto, salt, hash: hashPw(salt, v.pw), pwU: now() };
     C().utilizadores.push(u); S.cred = { ev: S.ev.id, login: u.login, pw: v.pw }; const cod = C().recuperacao ? null : definirCodigo(C()); marcarCfg(); await guardarJa(); entrarComo(u); if (cod) mostrarCodigo(cod);
   } else if (tipo === 'fita'){
     const h = normHora(v.hora); if (h === null){ toast('Hora inválida.', true); return; }
