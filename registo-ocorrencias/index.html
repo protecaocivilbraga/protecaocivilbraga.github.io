@@ -866,6 +866,14 @@ details.relgrp>summary{cursor:pointer;list-style:none;font-size:14.5px}details.r
 .mk{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 11px/1 system-ui,sans-serif;color:#fff;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}
 .mk-Ativa{background:#c0392b}.mk-Em{background:#d98200}.mk-Encerrada{background:#23824a;opacity:.8}
 .pino{width:22px;height:22px;border-radius:50% 50% 50% 0;background:#1d5fbf;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+.vista-ctl{display:flex;background:#fff}
+.vista-ctl a{width:auto!important;padding:0 10px;font:600 12px/30px system-ui;height:30px!important;color:#1c2b3a;border-bottom:0!important;border-radius:0!important}
+.vista-ctl a+a{border-left:1px solid #ccc}
+.vista-ctl a.on{background:#12345a;color:#fff}
+.leaflet-touch .vista-ctl a{line-height:30px!important}
+.posto-ic{width:22px;height:22px;border-radius:50%;background:#12345a;color:#fff;border:2px solid #fff;box-shadow:0 0 0 1px #12345a;font:800 12px/18px system-ui;text-align:center}
+.meio-ic{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#1f6fb2;color:#fff;border:1px solid #fff;border-radius:4px;padding:1px 5px;font:700 11px/15px system-ui;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.meio-ic.aus{opacity:.55}
 .pma-ic{width:22px;height:22px;border-radius:5px;background:#fff;color:#c0392b;border:2px solid #c0392b;font:800 18px/17px system-ui;text-align:center}
 .leaflet-container{font:inherit}
 .leaflet-popup-content{margin:10px 12px;font-size:13px;line-height:1.45;color:#16202e}
@@ -909,7 +917,7 @@ details.relgrp>summary{cursor:pointer;list-style:none;font-size:14.5px}details.r
 /* =========================================================================
    Braga - Eventos - Safety & Security · aplicação autónoma (funciona sem ligação)
    ========================================================================= */
-const VERSAO = '1.2';
+const VERSAO = '1.3';
 const ICONE = 'data:image/png;base64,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';
 const LIVRE = 'Disponível';
 
@@ -1255,12 +1263,37 @@ const CamadaCache = window.L ? L.TileLayer.extend({
 }) : null;
 /* se o fornecedor recusar os pedidos (ex.: OpenStreetMap a partir de ficheiro local), passa ao seguinte */
 function ligarFundo(map, base){ base.on('fundofalhou', () => {
+  if (S.vistaSat){ gravarVista(false); toast('A imagem de satélite não está disponível neste momento. Voltou-se ao mapa de ruas.', true); trocarFundos(); return; }
   const atual = S.fundoAlt || C().mapa.fundo; S.fundoFalhou = S.fundoFalhou || new Set(); S.fundoFalhou.add(atual);
   const prox = ['esri','orto','topo'].find(k => !S.fundoFalhou.has(k)); if (!prox) return;
   S.fundoAlt = prox; toast(`O fornecedor do mapa «${FUNDOS[atual]?.n || 'próprio'}» recusou os pedidos. A usar «${FUNDOS[prox].n}».`);
-  for (const m of Object.values(MAPAS)){ if (m._base){ m.removeLayer(m._base); } const nb = camadaFundo(); if (nb){ nb.addTo(m); nb.bringToBack(); m._base = nb; ligarFundo(m, nb); } }
+  trocarFundos();
 }); }
-function defFundo(){ const m = { ...C().mapa }; if (S.fundoAlt) m.fundo = S.fundoAlt; if (m.fundo === 'custom') return m.urlCustom ? { u:m.urlCustom, a:m.atribCustom || '', max:20 } : null; return FUNDOS[m.fundo]?.u ? FUNDOS[m.fundo] : null; }
+/* vista escolhida no próprio mapa (Mapa / Satélite), guardada neste dispositivo */
+function lerVista(){ try { return localStorage.getItem('ro.vista') === 'sat'; } catch(e){ return false; } }
+function gravarVista(sat){ S.vistaSat = !!sat; try { localStorage.setItem('ro.vista', sat ? 'sat' : 'ruas'); } catch(e){} }
+const ROTULOS = 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
+function camadaRotulos(){ return L.tileLayer(ROTULOS, { maxZoom: 21, maxNativeZoom: 19, zIndex: 5, crossOrigin: true }); }
+function aplicarFundo(m){
+  if (m._base){ m.removeLayer(m._base); m._base = null; } if (m._rot){ m.removeLayer(m._rot); m._rot = null; }
+  const nb = camadaFundo(); m._container.classList.toggle('semfundo', !nb);
+  if (nb){ nb.addTo(m); nb.bringToBack(); m._base = nb; ligarFundo(m, nb); }
+  if (S.vistaSat){ m._rot = camadaRotulos().addTo(m); }
+  if (m._vistaCtl) m._vistaCtl.atualizar();
+}
+function trocarFundos(){ for (const m of Object.values(MAPAS)) aplicarFundo(m); }
+const CtlVista = window.L ? L.Control.extend({
+  options: { position: 'topright' },
+  onAdd(){
+    const d = L.DomUtil.create('div', 'leaflet-bar vista-ctl');
+    d.innerHTML = '<a href="#" role="button" data-v="ruas" title="Mapa de ruas">Mapa</a><a href="#" role="button" data-v="sat" title="Imagem de satélite">Satélite</a>';
+    L.DomEvent.disableClickPropagation(d);
+    d.addEventListener('click', e => { e.preventDefault(); const v = e.target.dataset && e.target.dataset.v; if (!v) return; if ((v === 'sat') === !!S.vistaSat) return; gravarVista(v === 'sat'); trocarFundos(); });
+    this._d = d; this.atualizar(); return d;
+  },
+  atualizar(){ if (this._d) this._d.querySelectorAll('a').forEach(a => a.classList.toggle('on', (a.dataset.v === 'sat') === !!S.vistaSat)); }
+}) : null;
+function defFundo(){ if (S.vistaSat) return FUNDOS.orto; const m = { ...C().mapa }; if (S.fundoAlt) m.fundo = S.fundoAlt; if (m.fundo === 'custom') return m.urlCustom ? { u:m.urlCustom, a:m.atribCustom || '', max:20 } : null; return FUNDOS[m.fundo]?.u ? FUNDOS[m.fundo] : null; }
 function camadaFundo(){ const f = defFundo(); if (!f || !CamadaCache) return null; return new CamadaCache(f.u, { attribution: f.a, maxZoom: 21, maxNativeZoom: f.max || 19, subdomains: 'abcd', crossOrigin: true }); }
 function estiloKML(c, i){ return (c.estilos && c.estilos[i]) || {}; }
 function camadaKML(c){
@@ -1285,7 +1318,9 @@ function limitesEvento(){
 }
 function criarMapa(box, chave){
   const map = L.map(box, { maxZoom: 21, preferCanvas: true, zoomSnap: .5 });
-  const base = camadaFundo(); if (base){ base.addTo(map); map._base = base; ligarFundo(map, base); } else box.classList.add('semfundo');
+  if (S.vistaSat === undefined) S.vistaSat = lerVista();
+  if (CtlVista){ map._vistaCtl = new CtlVista(); map._vistaCtl.addTo(map); }
+  aplicarFundo(map);
   map._sob = {};
   for (const c of C().camadas){ const g = camadaKML(c); map._sob[c.nome] = g; if (c.visivel) g.addTo(map); }
   const v = S.mapView[chave], m = C().mapa;
@@ -1306,12 +1341,18 @@ function popupOc(o){
   const c = D().calc.get(o.id);
   return `<div class="pop"><b>Nº ${esc(o.num)}</b> · ${badge(c.estado, clsEstado(c.estado))}<br>${esc(o.tipologia)}<br><span class="muted">${esc(o.local)}${c.setor ? ' · '+esc(c.setor) : ''}${o.quadricula ? ' · quadrícula '+esc(o.quadricula) : ''}</span><br>${fmtDM(o.data)} ${esc(o.hora)}${o.meio ? ' · '+esc(o.meio)+(o.sitMeio ? ' ('+esc(o.sitMeio)+')' : '') : ''}<br><button class="btn sm pri" data-pop="${o.id}" style="margin-top:6px">Abrir ocorrência</button></div>`;
 }
+function posOc(o){
+  if (o.lat != null && o.lng != null) return [o.lat, o.lng];
+  if (!o.local) return null;
+  const l = C().locais.find(x => x.nome === o.local);
+  return l && l.lat != null && l.lng != null ? [l.lat, l.lng] : null;
+}
 function marcadoresOc(map, lista){
   const g = L.layerGroup().addTo(map), d = D();
   for (const o of lista){
-    if (o.lat == null || o.lng == null) continue;
+    const ll = posOc(o); if (!ll) continue;
     const c = d.calc.get(o.id);
-    L.marker([o.lat, o.lng], { icon: iconeOc(o, c.estado), zIndexOffset: c.estado === 'Encerrada' ? 0 : 500 }).bindPopup(() => popupOc(o)).addTo(g);
+    L.marker(ll, { icon: iconeOc(o, c.estado), zIndexOffset: c.estado === 'Encerrada' ? 0 : 500 }).bindPopup(() => popupOc(o)).addTo(g);
   }
   map.on('popupopen', e => { const b = e.popup.getElement()?.querySelector('[data-pop]'); if (b) b.onclick = () => { map.closePopup(); abrirOc(b.dataset.pop); }; });
   return g;
@@ -1322,7 +1363,9 @@ function camadaLocais(map, destaque){
     const on = l.nome === destaque;
     L.circleMarker([l.lat, l.lng], { radius: on ? 8 : 4, color: on ? '#d98200' : '#5b6676', weight: on ? 3 : 1, fillColor: on ? '#f0b44c' : '#ffffff', fillOpacity: .9 }).bindTooltip(esc(l.nome) + (l.setor ? ' · ' + esc(l.setor) : '')).addTo(g);
   }
-  for (const p of C().pmas){ const l = C().locais.find(x => x.nome === p.local); if (l && l.lat != null) L.marker([l.lat, l.lng], { icon: L.divIcon({ className:'', html:'<div class="pma-ic">+</div>', iconSize:[22,22], iconAnchor:[11,11] }), zIndexOffset: 300 }).bindTooltip(esc(p.nome)).addTo(g); }
+  for (const p of C().pmas){ const l = C().locais.find(x => x.nome === p.local); const ll = p.lat != null ? [p.lat, p.lng] : (l && l.lat != null ? [l.lat, l.lng] : null); if (ll) L.marker(ll, { icon: L.divIcon({ className:'', html:'<div class="pma-ic">+</div>', iconSize:[22,22], iconAnchor:[11,11] }), zIndexOffset: 300 }).bindTooltip(esc(p.nome)).addTo(g); }
+  for (const q of C().postos || []) if (q.lat != null && q.lng != null) L.marker([q.lat, q.lng], { icon: L.divIcon({ className:'', html:'<div class="posto-ic">P</div>', iconSize:[22,22], iconAnchor:[11,11] }), zIndexOffset: 320 }).bindTooltip('Posto: ' + esc(q.nome)).addTo(g);
+  for (const m of C().meios || []) if (m.lat != null && m.lng != null) L.marker([m.lat, m.lng], { icon: L.divIcon({ className:'', html:`<div class="meio-ic${m.presente ? '' : ' aus'}">${esc(m.indicativo)}</div>`, iconSize:[0,0], iconAnchor:[0,0] }), zIndexOffset: 200 }).bindTooltip(esc([m.indicativo, m.entidade, m.tipo].filter(Boolean).join(' · ')) + (m.presente ? '' : ' (não presente)')).addTo(g);
   return g;
 }
 function isoHaMin(min){ const d = new Date(Date.now() - min*60000); return isoDate(d) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
@@ -1413,18 +1456,134 @@ async function kmlParaCamada(texto, ficheiros, nome){
 async function importarCamada(){
   const f = await escolherFicheiro('.kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz'); if (!f) return;
   try {
-    let texto, fich = {};
-    if (/\.kmz$/i.test(f.name)){
-      fich = await lerZip(await f.arrayBuffer());
-      const k = Object.keys(fich).find(x => /(^|\/)doc\.kml$/i.test(x)) || Object.keys(fich).find(x => /\.kml$/i.test(x));
-      if (!k) throw new Error('O KMZ não contém nenhum ficheiro KML.');
-      texto = new TextDecoder().decode(fich[k]);
-    } else texto = await lerFicheiro(f);
+    const { texto, fich } = await lerKMLFicheiro(f);
     const c = await kmlParaCamada(texto, fich, f.name.replace(/\.(kml|kmz)$/i, ''));
     C().camadas.push(c); marcarCfg();
     toast(`Camada «${c.nome}» importada: ${c.feats.length} elementos.`);
     redesenharCfg();
   } catch(e){ toast('Não foi possível importar: ' + e.message, true); }
+}
+async function lerKMLFicheiro(f){
+  if (!/\.kmz$/i.test(f.name)) return { texto: await lerFicheiro(f), fich: {} };
+  const fich = await lerZip(await f.arrayBuffer());
+  const k = Object.keys(fich).find(x => /(^|\/)doc\.kml$/i.test(x)) || Object.keys(fich).find(x => /\.kml$/i.test(x));
+  if (!k) throw new Error('O KMZ não contém nenhum ficheiro KML.');
+  return { texto: new TextDecoder().decode(fich[k]), fich };
+}
+/* pontos com nome (e polígonos, pelo centro) de um KML, com a pasta onde estão */
+function pontosKML(texto){
+  const doc = new DOMParser().parseFromString(texto, 'application/xml');
+  if (doc.getElementsByTagName('parsererror').length) throw new Error('O ficheiro KML não é válido.');
+  const tags = (el, t) => Array.from(el.getElementsByTagNameNS('*', t));
+  const filho = (el, t) => Array.from(el.children).find(c => c.localName === t);
+  const r6 = x => Math.round(x * 1e6) / 1e6;
+  const par = t => { const a = t.split(',').map(Number); return a.length >= 2 && !isNaN(a[0]) && !isNaN(a[1]) ? [a[1], a[0]] : null; };
+  const pts = []; let outros = 0;
+  for (const pm of tags(doc, 'Placemark')){
+    const n = (filho(pm, 'name')?.textContent || '').trim();
+    let c = null, area = false;
+    const pt = tags(pm, 'Point')[0];
+    if (pt) c = par((tags(pt, 'coordinates')[0]?.textContent || '').trim().split(/\s+/)[0]);
+    else {
+      const pg = tags(pm, 'Polygon')[0];
+      if (pg){ const anel = (tags(pg, 'coordinates')[0]?.textContent || '').trim().split(/\s+/).map(par).filter(Boolean); if (anel.length >= 3){ c = [anel.reduce((a, p) => a + p[0], 0) / anel.length, anel.reduce((a, p) => a + p[1], 0) / anel.length]; area = true; } }
+    }
+    if (!c){ outros++; continue; }
+    const pastas = []; for (let p = pm.parentElement; p; p = p.parentElement) if (p.localName === 'Folder'){ const fn = filho(p, 'name'); if (fn && fn.textContent.trim()) pastas.unshift(fn.textContent.trim()); }
+    pts.push({ n, lat: r6(c[0]), lng: r6(c[1]), pasta: pastas.join(' › '), area });
+  }
+  return { pts, outros };
+}
+const chaveNome = s => norm(s).replace(/[^a-z0-9]+/g, ' ').trim();
+const TIPOS_POS = { l: 'Local', p: 'PMA', q: 'Posto', m: 'Meio' };
+function alvosPosicao(){
+  const cfg = C(), a = [];
+  cfg.meios.forEach((x, i) => a.push({ t:'m', i, nome: x.indicativo, o: x }));
+  cfg.pmas.forEach((x, i) => a.push({ t:'p', i, nome: x.nome, o: x }));
+  (cfg.postos || []).forEach((x, i) => a.push({ t:'q', i, nome: x.nome, o: x }));
+  cfg.locais.forEach((x, i) => a.push({ t:'l', i, nome: x.nome, o: x }));
+  for (const x of a) x.k = chaveNome(x.nome);
+  return a.filter(x => x.k);
+}
+async function importarPosicoes(){
+  const f = await escolherFicheiro('.kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz'); if (!f) return;
+  let lido, texto, fich;
+  try { ({ texto, fich } = await lerKMLFicheiro(f)); lido = pontosKML(texto); }
+  catch(e){ toast('Não foi possível ler o ficheiro: ' + e.message, true); return; }
+  const alvos = alvosPosicao();
+  // pontos todos no mesmo sítio (ex.: modelo exportado e não mexido) não contam como posição
+  const rep = new Map(); for (const p of lido.pts){ const k = p.lat + ',' + p.lng; rep.set(k, (rep.get(k) || 0) + 1); }
+  const linhas = [];
+  for (const p of lido.pts){
+    const k = chaveNome(p.n);
+    const exatos = k ? alvos.filter(a => a.k === k) : [];
+    let sug = null;
+    if (!exatos.length && k.length >= 4){ const c = alvos.filter(a => a.k.length >= 4 && (a.k.includes(k) || k.includes(a.k))); if (c.length === 1) sug = c[0]; }
+    if (p.area && !exatos.length && !sug) continue;   // polígonos só contam se o nome corresponder
+    const junto = rep.get(p.lat + ',' + p.lng) >= 3;
+    const pn = norm(p.pasta);
+    const def = junto ? 'x' : exatos.length ? exatos[0].t + ':' + exatos[0].i : sug ? sug.t + ':' + sug.i : (/meio|viatura|ambulan|equipa|veicul/.test(pn) ? 'nm' : (p.n ? 'nl' : 'x'));
+    linhas.push({ ...p, exatos, sug, junto, def });
+  }
+  if (!linhas.length){ toast('O ficheiro não tem pontos com nome que se possam usar como posições.' + (lido.outros ? ' Para linhas e polígonos, use Configuração › Camadas.' : ''), true); return; }
+  const cfg = C();
+  const grupo = (t, lista, nome) => lista.length ? `<optgroup label="${TIPOS_POS[t]}s existentes">${lista.map((x, i) => `<option value="${t}:${i}">${esc(nome(x))}${x.lat != null ? ' ✓' : ''}</option>`).join('')}</optgroup>` : '';
+  const base = '<option value="x">Ignorar</option><option value="nl">Criar local novo</option><option value="nm">Criar meio novo</option>'
+    + grupo('l', cfg.locais, x => x.nome) + grupo('p', cfg.pmas, x => x.nome) + grupo('q', cfg.postos || [], x => x.nome) + grupo('m', cfg.meios, x => x.indicativo);
+  const pl = (k, um, varios) => k === 1 ? um : varios;
+  const nAuto = linhas.filter(l => l.exatos.length && !l.junto).length, nSug = linhas.filter(l => l.sug && !l.junto).length, nJunto = linhas.filter(l => l.junto).length;
+  const estado = l => l.junto ? badge('não movido', 'b-grey') : l.exatos.length ? badge('mesmo nome', 'b-green') : l.sug ? badge('nome parecido', 'b-amber') : badge('sem correspondência', 'b-blue');
+  const m = abrirModal({ titulo: 'Importar posições de ' + esc(f.name), tam: 'lg',
+    corpo: `<p style="margin-top:0">Foram lidos <b>${linhas.length}</b> ${pl(linhas.length, 'ponto', 'pontos')}. <b>${nAuto}</b> ${pl(nAuto, 'tem o mesmo nome de um local, PMA, posto ou meio e fica logo associado', 'têm o mesmo nome de um local, PMA, posto ou meio e ficam logo associados')}.${nSug ? ` <b>${nSug}</b> ${pl(nSug, 'tem um nome parecido: confirme a sugestão', 'têm um nome parecido: confirme as sugestões')}.` : ''} Os restantes podem ser criados como locais ou meios novos, associados a um existente ou ignorados.${nJunto ? ` <b>${nJunto}</b> estão todos no mesmo sítio (provavelmente não foram arrastados no Google Earth) e ficam ignorados.` : ''}</p>
+      <label class="row small"><input type="checkbox" id="posSubst" checked> Substituir as posições que já existem</label>
+      ${lido.outros ? `<label class="row small" style="margin-top:4px"><input type="checkbox" id="posCamada"> Importar também as ${lido.outros} linhas e polígonos como camada do mapa</label>` : ''}
+      <div class="scroll" style="margin-top:10px;max-height:52vh"><table class="tbl"><thead><tr><th>Nome no ficheiro</th><th>Pasta</th><th></th><th>O que fazer</th></tr></thead><tbody>
+      ${linhas.map((l, i) => `<tr><td>${esc(l.n || '(sem nome)')}${l.area ? ' <span class="small muted">(área)</span>' : ''}</td><td class="small muted">${esc(l.pasta)}</td><td>${estado(l)}</td><td><select class="inp" data-pl="${i}" style="min-width:220px">${base.replace(`value="${l.def}"`, `value="${l.def}" selected`)}</select></td></tr>`).join('')}
+      </tbody></table></div>`,
+    rodape: '<button class="btn" data-a="fecharModal">Cancelar</button><button class="btn pri" id="posOk">Aplicar posições</button>' });
+  m.querySelector('#posOk').onclick = async () => {
+    const subst = m.querySelector('#posSubst').checked, cam = m.querySelector('#posCamada')?.checked;
+    const n = { l:0, p:0, q:0, m:0, nl:0, nm:0, mantidas:0 };
+    const lista = t => ({ l: cfg.locais, p: cfg.pmas, q: cfg.postos, m: cfg.meios })[t];
+    const pos = (o, l, t) => { if (o.lat != null && o.lng != null && !subst){ n.mantidas++; return; } o.lat = l.lat; o.lng = l.lng; n[t]++; };
+    const nomeLivre = (nome, arr, k) => { let x = nome, j = 2; while (arr.some(o => norm(o[k]) === norm(x))) x = nome + ' (' + j++ + ')'; return x; };
+    linhas.forEach((l, i) => {
+      const v = m.querySelector(`[data-pl="${i}"]`).value;
+      if (v === 'x') return;
+      if (v === 'nl'){ cfg.locais.push({ nome: nomeLivre(l.n || 'Ponto ' + (i + 1), cfg.locais, 'nome'), setor: setorPorPonto(l.lat, l.lng), lat: l.lat, lng: l.lng }); n.nl++; return; }
+      if (v === 'nm'){ cfg.meios.push({ indicativo: nomeLivre(l.n || 'Meio ' + (i + 1), cfg.meios, 'indicativo'), entidade: '', tipo: '', presente: true, elementos: 0, setor: setorPorPonto(l.lat, l.lng), lat: l.lat, lng: l.lng }); n.nm++; return; }
+      const [t, idx] = v.split(':'); const o = lista(t)?.[Number(idx)]; if (!o) return;
+      pos(o, l, t);
+      // com o mesmo nome noutras listas (ex.: «PMA Praça» é PMA e posto): posiciona todos
+      if (v === l.def) for (const a of l.exatos) if (a.o !== o) pos(a.o, l, a.t);
+      if (t === 'p' && o.local){ const lc = cfg.locais.find(x => x.nome === o.local); if (lc && lc.lat == null){ lc.lat = l.lat; lc.lng = l.lng; } }
+    });
+    if (cam){ try { const c = await kmlParaCamada(texto, fich, f.name.replace(/\.(kml|kmz)$/i, '')); c.feats = c.feats.filter(x => x.t !== 'pt'); if (c.feats.length) cfg.camadas.push(c); } catch(e){} }
+    marcarCfg(); fecharModal();
+    S.mapaLocais = true; S.posLocal = ''; delete S.mapView.mapa;
+    const q = (k, um, varios) => k ? k + ' ' + (k === 1 ? um : varios) : '';
+    const partes = [q(n.l, 'local', 'locais'), q(n.p, 'PMA', 'PMA'), q(n.q, 'posto', 'postos'), q(n.m, 'meio', 'meios'), q(n.nl, 'local novo', 'locais novos'), q(n.nm, 'meio novo', 'meios novos')].filter(Boolean);
+    toast(partes.length ? 'Posições importadas: ' + partes.join(', ') + '.' + (n.mantidas ? ` ${n.mantidas} mantiveram a posição anterior.` : '') : 'Não foi aplicada nenhuma posição.');
+    if (S.view === 'mapa') redesenharMain(); else render();
+  };
+}
+/* exporta locais, PMA, postos e meios para KML (Google Earth / My Maps); os locais sem posição vão juntos para o centro, para arrastar */
+function exportarPosicoes(){
+  const cfg = C(), x = s => esc(String(s ?? ''));
+  let centro = cfg.mapa.centro;
+  if (!centro){ const b = window.L ? limitesEvento() : null; centro = b && b.isValid() ? [b.getCenter().lat, b.getCenter().lng] : [41.5503, -8.4200]; }
+  const pm = (nome, ll, desc) => `<Placemark><name>${x(nome)}</name>${desc ? `<description>${x(desc)}</description>` : ''}<Point><coordinates>${ll[1]},${ll[0]},0</coordinates></Point></Placemark>`;
+  const pasta = (nome, itens) => itens.length ? `<Folder><name>${x(nome)}</name>${itens.join('')}</Folder>` : '';
+  const com = o => o.lat != null && o.lng != null;
+  const kml = `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${x(cfg.evento?.nome || 'Evento')} — posições</name>
+${pasta('Locais', cfg.locais.filter(com).map(l => pm(l.nome, [l.lat, l.lng], l.setor)))}
+${pasta('Locais por posicionar (arrastar para o sítio certo)', cfg.locais.filter(l => !com(l)).map(l => pm(l.nome, centro, l.setor)))}
+${pasta('PMA', cfg.pmas.filter(com).map(p => pm(p.nome, [p.lat, p.lng], p.equipa)))}
+${pasta('Postos', (cfg.postos || []).filter(com).map(p => pm(p.nome, [p.lat, p.lng])))}
+${pasta('Meios', cfg.meios.filter(com).map(m => pm(m.indicativo, [m.lat, m.lng], [m.entidade, m.tipo].filter(Boolean).join(' · '))))}
+</Document></kml>`;
+  baixar(slug(cfg.evento?.nome || 'evento') + '_posicoes.kml', kml, 'application/vnd.google-earth.kml+xml');
 }
 /* descarregar mosaicos da área visível (só fundo próprio) */
 async function guardarArea(map, info){
@@ -1442,7 +1601,7 @@ async function guardarArea(map, info){
 /* vista do mapa */
 function vMapa(){
   const cfg = C(), d = D(), lista = ocsParaMapa(S.mapaF);
-  const sem = lista.filter(o => o.lat == null || o.lng == null);
+  const sem = lista.filter(o => !posOc(o));
   const comPos = cfg.locais.filter(l => l.lat != null && l.lng != null).length;
   const adm = pode('config');
   return `<div class="mapawrap">
@@ -1450,7 +1609,7 @@ function vMapa(){
     <div class="stack">
       <div class="card"><h3>Mostrar</h3>
         <select class="inp" data-a2="mapaF">${opts([{v:'abertas',l:'Ocorrências em aberto'},{v:'2h',l:'Em aberto e das últimas 2 horas'},{v:'todas',l:'Todas as ocorrências'}, ...cfg.periodos.map((p,i) => ({ v:'p'+i, l:p.nome }))], S.mapaF, false)}</select>
-        <label class="row small" style="margin-top:8px"><input type="checkbox" data-a2="mapaLocais" ${S.mapaLocais ? 'checked' : ''}> Mostrar locais e PMA</label>
+        <label class="row small" style="margin-top:8px"><input type="checkbox" data-a2="mapaLocais" ${S.mapaLocais ? 'checked' : ''}> Mostrar locais, PMA, postos e meios</label>
         <div class="row small" style="margin-top:8px;gap:6px">${['Ativa','Em curso','Encerrada'].map(e => badge(e, clsEstado(e))).join('')}</div>
         <div class="small muted" style="margin-top:8px">${lista.length - sem.length} de ${lista.length} ocorrência(s) com localização.</div>
         ${sem.length ? `<div style="margin-top:6px"><span class="small muted">Sem localização:</span> ${sem.slice(0,24).map(o => `<button class="btn sm" data-a="abrirOc" data-id="${o.id}">${esc(o.num)}</button>`).join(' ')}${sem.length > 24 ? ' …' : ''}</div>` : ''}
@@ -1458,7 +1617,9 @@ function vMapa(){
       ${adm ? `<div class="card"><h3>Posicionar locais</h3>
         <div class="small muted" style="margin-bottom:6px">${comPos} de ${cfg.locais.length} locais com posição. Escolha um local e clique no mapa: as ocorrências nesse local passam a ficar georreferenciadas automaticamente.</div>
         <select class="inp" data-a2="posLocal">${opts([{v:'',l:'— desligado —'}, ...cfg.locais.map(l => ({ v:l.nome, l:(l.lat != null ? '✓ ' : '· ') + l.nome }))], S.posLocal || '', false)}</select>
-        ${S.posLocal ? '<div class="alert blue small" style="margin-top:8px">Clique no mapa para posicionar «' + esc(S.posLocal) + '».</div>' : ''}</div>` : ''}
+        ${S.posLocal ? '<div class="alert blue small" style="margin-top:8px">Clique no mapa para posicionar «' + esc(S.posLocal) + '».</div>' : ''}
+        <div class="small muted" style="margin:12px 0 6px">Também pode trazer as posições de um ficheiro do Google Earth ou do My Maps. Os pontos são associados aos locais, PMA, postos e meios pelo nome.</div>
+        <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn pri sm" data-a="importarPosicoes">Importar KML/KMZ de posições</button><button class="btn sm" data-a="exportarPosicoes">Exportar para Google Earth</button></div></div>` : ''}
     </div></div>`;
 }
 function montarMapas(){
@@ -1470,7 +1631,7 @@ function montarMapas(){
     const map = criarMapa(mg, 'mapa');
     const loc = camadaLocais(map, S.posLocal); if (S.mapaLocais || S.posLocal) loc.addTo(map);
     const oc = marcadoresOc(map, ocsParaMapa(S.mapaF));
-    const sob = { ...map._sob, 'Ocorrências': oc, 'Locais e PMA': loc };
+    const sob = { ...map._sob, 'Ocorrências': oc, 'Locais, PMA, postos e meios': loc };
     L.control.layers(null, sob, { collapsed: true }).addTo(map);
     L.control.scale({ imperial:false }).addTo(map);
     map.on('click', e => {
@@ -1879,7 +2040,7 @@ function vPainel(){
   <div class="grid g3" style="margin-top:14px">
     <div class="card span2"><div class="row between"><h3 style="margin:0">Mapa de situação</h3><button class="btn sm" data-a="ir" data-v="mapa">Abrir o mapa</button></div>
       <div id="painelMapa" class="mapa-p"></div>
-      <div class="small muted" style="margin-top:6px">Ocorrências em aberto e encerradas nas últimas 2 horas.${(() => { const n = ocsParaMapa('2h').filter(o => o.lat == null).length; return n ? ' ' + n + ' sem localização.' : ''; })()}</div></div>
+      <div class="small muted" style="margin-top:6px">Ocorrências em aberto e encerradas nas últimas 2 horas.${(() => { const n = ocsParaMapa('2h').filter(o => !posOc(o)).length; return n ? ' ' + n + ' sem localização.' : ''; })()}</div></div>
     <div class="card"><h3>Ocorrências por período</h3>
       <table class="tbl"><tbody>${perC.map(x => `<tr${pa===x.p?' style="font-weight:700"':''}><td>${esc(x.p.nome)}<div class="small muted">${fmtDT(x.p.inicio)} → ${fmtDT(x.p.fim)}</div></td><td class="r num" style="font-size:18px">${x.n}</td></tr>`).join('') || '<tr><td class="muted">Sem períodos definidos.</td></tr>'}</tbody></table>
       <h3 style="margin-top:14px">Por hora de registo</h3>${barrasHora(P)}
@@ -2429,24 +2590,24 @@ const ls = k => () => C()[k];
 const SECOES = [
   { g:'Evento', id:'evento', t:'Identificação do evento', form:true },
   { g:'Evento', id:'periodos', t:'Períodos de empenhamento', cols:[['nome','Período'],['inicio','Início','datetime-local'],['fim','Fim','datetime-local']], ajuda:'Alimentam os contadores por período do Painel e da Estatística. Uma ocorrência conta no período se a data e hora do registo estiverem entre o início e o fim.' },
-  { g:'Evento', id:'postos', t:'Postos de registo', cols:[['nome','Posto / operador'],['inicio','Nº inicial','number'],['fim','Nº final','number']], ajuda:'Cada posto numera as suas ocorrências dentro do seu intervalo, como os blocos de linhas do ficheiro Excel. Assim não há números repetidos, mesmo com postos a trabalhar sem ligação. Use um único dispositivo por posto.' },
+  { g:'Evento', id:'postos', t:'Postos de registo', cols:[['nome','Posto / operador'],['inicio','Nº inicial','number'],['fim','Nº final','number'],['lat','Latitude','coord'],['lng','Longitude','coord']], ajuda:'Cada posto numera as suas ocorrências dentro do seu intervalo, como os blocos de linhas do ficheiro Excel. Assim não há números repetidos, mesmo com postos a trabalhar sem ligação. Use um único dispositivo por posto.' },
   { g:'Evento', id:'utilizadores', t:'Utilizadores', users:true },
   { g:'Evento', id:'perfis', t:'Perfis e permissões', keepId:true, cols:[['nome','Perfil'],['pma','PMA associado','select',() => C().pmas.map(p => p.nome)], ...PERMS.map(([k,l]) => [k,l,'checkbox'])], ajuda:'Cada utilizador tem um perfil. As permissões definem o que pode registar: por exemplo, o PCE abre ocorrências com local e tipologia, o PCO empenha meios e o PMA regista a passagem pelo posto. Um perfil com PMA associado vê, por omissão, as vítimas desse PMA e, ao abrir uma ocorrência, fica já com o PMA como destino e a hora de entrada. Todos os perfis veem o Painel, o Mapa e a Estatística.' },
   { g:'Território', id:'setores', t:'Setores', cols:[['nome','Setor'],['descricao','Área / descrição'],['responsavel','Responsável'],['contacto','Contacto']], ajuda:'Um setor cujo nome contenha «fora» é contado como «Fora do perímetro» no Painel.' },
-  { g:'Território', id:'locais', t:'Locais / pontos de interesse', cols:[['nome','Local'],['setor','Setor','select',() => C().setores.map(s => s.nome)],['lat','Latitude','coord'],['lng','Longitude','coord']], ajuda:'O setor de cada ocorrência é obtido a partir do local, e a posição no mapa também, quando o local tem coordenadas. Pode colar as colunas diretamente do Excel ou posicionar os locais clicando no Mapa.' },
+  { g:'Território', id:'locais', t:'Locais / pontos de interesse', cols:[['nome','Local'],['setor','Setor','select',() => C().setores.map(s => s.nome)],['lat','Latitude','coord'],['lng','Longitude','coord']], ajuda:'O setor de cada ocorrência é obtido a partir do local, e a posição no mapa também, quando o local tem coordenadas. Pode colar as colunas diretamente do Excel, posicionar os locais clicando no Mapa ou importar um KML/KMZ com as posições (Mapa › Posicionar locais).' },
   { g:'Mapa', id:'mapa', t:'Fundo e vista inicial', mapa:true },
   { g:'Mapa', id:'camadas', t:'Camadas KML / KMZ', camadas:true, ajuda:'Importe o dispositivo desenhado no Google Earth (jerseys, cortes, pitagones, perímetro, percursos). Marque «Grelha» numa camada de quadrículas (por exemplo a grelha de 50 m) para cada ocorrência mostrar a quadrícula onde está. Marque «Setores» numa camada de polígonos com os nomes dos setores para atribuir o setor pelo ponto quando o local não estiver na lista.' },
   { g:'Ocorrências', id:'tipologias', t:'Tipologias', cols:[['nome','Tipologia'],['natureza','Natureza','select',ls('naturezas')]] },
   { g:'Ocorrências', id:'naturezas', t:'Naturezas', simples:'Natureza' },
   { g:'Ocorrências', id:'destinos', t:'Destinos / desfechos', simples:'Destino', ajuda:'Os PMA aparecem automaticamente no topo da lista de destinos.' },
-  { g:'Ocorrências', id:'pmas', t:'Postos médicos avançados', cols:[['nome','PMA'],['equipa','Equipa / entidade'],['local','Local do PMA','select',() => C().locais.map(l => l.nome)]], ajuda:'Cada PMA tem contadores próprios no Painel e numeração própria (Nº PMA).' },
+  { g:'Ocorrências', id:'pmas', t:'Postos médicos avançados', cols:[['nome','PMA'],['equipa','Equipa / entidade'],['local','Local do PMA','select',() => C().locais.map(l => l.nome)],['lat','Latitude','coord'],['lng','Longitude','coord']], ajuda:'Cada PMA tem contadores próprios no Painel e numeração própria (Nº PMA).' },
   { g:'Ocorrências', id:'desfechosPMA', t:'Desfechos no PMA', simples:'Desfecho', ajuda:'Os desfechos que começam por «Alta» contam como altas; os que contêm «Evacuação» contam como evacuações e mantêm a ocorrência em curso até ser encerrada.' },
   { g:'Ocorrências', id:'hospitais', t:'Unidades hospitalares', simples:'Unidade' },
   { g:'Ocorrências', id:'acompanhantes', t:'Acompanhado por', simples:'Opção' },
   { g:'Ocorrências', id:'situacoesMeio', t:'Situações do meio', simples:'Situação', ajuda:'«Disponível» liberta o meio. Qualquer outra situação deixa-o empenhado enquanto a ocorrência não for encerrada.' },
   { g:'Ocorrências', id:'sexos', t:'Sexo', simples:'Opção' },
   { g:'Ocorrências', id:'escaloes', t:'Escalões etários', escaloes:true },
-  { g:'Dispositivo', id:'meios', t:'Meios afetos', cols:[['indicativo','Indicativo'],['entidade','Entidade'],['tipo','Tipo de meio','select',() => C().tiposMeio.map(t => t.tipo)],['presente','Presente?','checkbox'],['elementos','Nº elem.','number'],['setor','Setor','select',() => C().setores.map(s => s.nome)]], ajuda:'Só os meios marcados como presentes aparecem nas listas e no ponto de situação.' },
+  { g:'Dispositivo', id:'meios', t:'Meios afetos', cols:[['indicativo','Indicativo'],['entidade','Entidade'],['tipo','Tipo de meio','select',() => C().tiposMeio.map(t => t.tipo)],['presente','Presente?','checkbox'],['elementos','Nº elem.','number'],['setor','Setor','select',() => C().setores.map(s => s.nome)],['lat','Latitude','coord'],['lng','Longitude','coord']], ajuda:'Só os meios marcados como presentes aparecem nas listas e no ponto de situação.' },
   { g:'Dispositivo', id:'operacionais', t:'Operacionais sem meio', cols:[['designacao','Designação'],['entidade','Entidade'],['elementos','Nº elem.','number']] },
   { g:'Dispositivo', id:'tiposMeio', t:'Tipos de meio e grupos', cols:[['tipo','Tipo de meio'],['grupo','Grupo no Painel']], ajuda:'Deixe o grupo em branco para o tipo não aparecer no ponto de situação (por exemplo, os PMA).' },
   { g:'Dispositivo', id:'ordemGrupos', t:'Ordem dos grupos no Painel', simples:'Grupo' },
@@ -2676,6 +2837,8 @@ const ACOES = {
   cfgGuardarArea: () => { if (MAPAS.cfg) guardarArea(MAPAS.cfg, $('#cacheInfo')); },
   cfgLimparCache: async () => { if (!await confirmar('Apagar os mosaicos de mapa guardados neste navegador?', 'Apagar')) return; await tileLimpar(); infoCache(); },
   importarCamada: () => importarCamada(),
+  importarPosicoes: () => importarPosicoes(),
+  exportarPosicoes: () => exportarPosicoes(),
   apagarCamada: async b => { const c = C().camadas[+b.dataset.i]; if (!await confirmar(`Remover a camada «${esc(c.nome)}»?`, 'Remover')) return; C().camadas.splice(+b.dataset.i, 1); marcarCfg(); S.ver++; redesenharCfg(); },
   cfgMoveCamada: b => { const l = C().camadas, i = +b.dataset.i, j = i + Number(b.dataset.d); if (j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; marcarCfg(); redesenharCfg(); },
   abrirOc: b => { if (MODAIS.length && b.closest('.modal-bg')) fecharModal(); abrirOc(b.dataset.id); },
