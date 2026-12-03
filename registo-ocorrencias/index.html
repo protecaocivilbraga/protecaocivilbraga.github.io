@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Registo de Ocorrências</title>
+<title>Braga - Eventos - Safety &amp; Security</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#14233a">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ocorrências">
+<meta name="apple-mobile-web-app-title" content="Braga Eventos">
 <style>
 /* required styles */
 
@@ -907,7 +907,7 @@ details.relgrp>summary{cursor:pointer;list-style:none;font-size:14.5px}details.r
 <script>
 'use strict';
 /* =========================================================================
-   Registo de Ocorrências · aplicação autónoma (funciona sem ligação)
+   Braga - Eventos - Safety & Security · aplicação autónoma (funciona sem ligação)
    ========================================================================= */
 const VERSAO = '1.2';
 const ICONE = 'data:image/png;base64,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';
@@ -980,6 +980,10 @@ const SHA = (() => {
   };
 })();
 const hashPw = (salt, pw) => SHA(salt + ':' + pw);
+/* código de recuperação: dado uma vez ao criar o evento; só se guarda o hash */
+function gerarCodigo(){ const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = new Uint8Array(16); crypto.getRandomValues(r); return [...r].map(x => A[x % A.length]).join('').match(/.{4}/g).join('-'); }
+const normCodigo = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+function definirCodigo(cfg){ const c = gerarCodigo(), salt = uid(); cfg.recuperacao = { salt, hash: hashPw(salt, normCodigo(c)), criado: new Date().toISOString() }; return c; }
 
 /* ---------- armazenamento local (IndexedDB com recurso a localStorage) ---------- */
 const DB = {
@@ -1755,7 +1759,7 @@ function ecraTrabalho(){
     <div class="small muted">${[e.municipio, fmtData(e.dataInicio) + (e.dataFim && e.dataFim !== e.dataInicio ? ' a ' + fmtData(e.dataFim) : '')].filter(Boolean).map(esc).join(' · ')}</div>
     <div class="small muted">${e.nOc != null ? e.nOc + ' ocorrência(s)' : ''}${e.sync ? ' · sincroniza com servidor' : ''}</div>
     <div class="row" style="margin-top:auto"><button class="btn pri" data-a="abrirEvento" data-id="${esc(e.id)}">Abrir</button><button class="btn ghost sm" data-a="removerEventoWs" data-id="${esc(e.id)}">Remover deste dispositivo</button></div></div>`; };
-  return `<div class="ws"><header class="ws-top"><div class="row" style="flex-wrap:nowrap"><img src="${ICONE}" alt="" width="44" height="44" style="border-radius:10px"><div><h1>Registo de Ocorrências</h1><div class="small ws-sub">Ambiente de trabalho</div></div></div>
+  return `<div class="ws"><header class="ws-top"><div class="row" style="flex-wrap:nowrap"><img src="${ICONE}" alt="" width="44" height="44" style="border-radius:10px"><div><h1>Braga - Eventos - Safety &amp; Security</h1><div class="small ws-sub">Ambiente de trabalho</div></div></div>
       <div class="row">${botaoInstalar()}<button class="btn ws-btn" data-a="tema">Tema</button></div></header>
     <div class="ws-body">
       <div class="ws-acoes">
@@ -1773,15 +1777,15 @@ const emApp = () => matchMedia('(display-mode: standalone)').matches || navigato
 const ehIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function botaoInstalar(){ return emApp() ? '' : '<button class="btn ws-btn inst" data-a="instalar">Instalar aplicação</button>'; }
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); PEDIDO_INSTALAR = e; });
-window.addEventListener('appinstalled', () => { PEDIDO_INSTALAR = null; toast('Aplicação instalada. Pode abri-la a partir do ícone «Ocorrências».'); });
+window.addEventListener('appinstalled', () => { PEDIDO_INSTALAR = null; toast('Aplicação instalada. Pode abri-la a partir do ícone «Braga Eventos».'); });
 async function instalar(){
   if (PEDIDO_INSTALAR){ PEDIDO_INSTALAR.prompt(); try { await PEDIDO_INSTALAR.userChoice; } catch(e){} PEDIDO_INSTALAR = null; return; }
   let passos;
   if (location.protocol === 'file:') passos = '<p>Este ficheiro foi aberto diretamente do disco, e assim os navegadores não instalam aplicações. Abra o <b>link da aplicação</b> (endereço https) e instale a partir daí.</p>';
   else if (ehIOS()) passos = '<ol><li>Abra este endereço no <b>Safari</b>.</li><li>Toque em <b>Partilhar</b> (o quadrado com a seta para cima).</li><li>Escolha <b>Adicionar ao ecrã principal</b> e confirme.</li></ol>';
   else if (/android/i.test(navigator.userAgent)) passos = '<ol><li>Abra este endereço no <b>Chrome</b>.</li><li>Toque no menu <b>⋮</b>.</li><li>Escolha <b>Instalar aplicação</b> (ou <b>Adicionar ao ecrã principal</b>).</li></ol>';
-  else passos = '<ol><li>No <b>Chrome</b> ou no <b>Edge</b>, clique no ícone de instalação à direita da barra de endereço (um ecrã com uma seta).</li><li>Em alternativa, no menu do navegador, escolha <b>Instalar Registo de Ocorrências</b>.</li></ol>';
-  abrirModal({ titulo:'Instalar a aplicação', tam:'sm', corpo: passos + (location.protocol === 'http:' && !['localhost','127.0.0.1'].includes(location.hostname) ? '<div class="alert">Este endereço não é seguro (http). Os navegadores só instalam aplicações servidas em https.</div>' : '') + '<p class="small muted">Depois de instalada, a aplicação abre a partir do ícone «Ocorrências», em janela própria, e continua a funcionar sem ligação.</p>', rodape:'<button class="btn pri" data-a="fecharModal">Percebi</button>' });
+  else passos = '<ol><li>No <b>Chrome</b> ou no <b>Edge</b>, clique no ícone de instalação à direita da barra de endereço (um ecrã com uma seta).</li><li>Em alternativa, no menu do navegador, escolha <b>Instalar Braga - Eventos - Safety &amp; Security</b>.</li></ol>';
+  abrirModal({ titulo:'Instalar a aplicação', tam:'sm', corpo: passos + (location.protocol === 'http:' && !['localhost','127.0.0.1'].includes(location.hostname) ? '<div class="alert">Este endereço não é seguro (http). Os navegadores só instalam aplicações servidas em https.</div>' : '') + '<p class="small muted">Depois de instalada, a aplicação abre a partir do ícone «Braga Eventos», em janela própria, e continua a funcionar sem ligação.</p>', rodape:'<button class="btn pri" data-a="fecharModal">Percebi</button>' });
 }
 function ecraPrimeiroAdmin(){
   return `<div class="login"><div class="card"><form class="stack" data-form="primeiroAdmin">
@@ -1802,6 +1806,7 @@ function ecraLogin(){
     <label class="f"><span>Palavra-passe</span><input class="inp" type="password" name="pw" required autocomplete="current-password"></label>
     <div id="loginErr"></div>
     <button class="btn pri">Entrar</button>
+    <button type="button" class="btn ghost sm" data-a="recuperar">Esqueci-me do utilizador ou da palavra-passe</button>
     <button type="button" class="btn ghost sm" data-a="trocarEvento">← Ambiente de trabalho</button>
   </form></div></div>`;
 }
@@ -2596,9 +2601,10 @@ function vDados(){
       <dl class="kv" style="margin-bottom:12px"><dt>Ocorrências</dt><dd>${n('ocorrencias')}</dd><dt>Fita de tempo</dt><dd>${n('fita')}</dd><dt>Perdidos e achados</dt><dd>${n('achados')}</dd><dt>Identificador do evento</dt><dd class="num">${esc(ev.id)}</dd></dl>
       <div class="stack">
         <button class="btn" data-a="exportar">Exportar evento completo (.json)</button>
-        ${pode('editar') ? '<button class="btn" data-a="importarJuntar">Juntar dados de outro posto (.json)</button>' : ''}
+        ${pode('config') ? '<button class="btn" data-a="importarJuntar">Juntar dados de outro posto (.json)</button>' : ''}
         <button class="btn" data-a="csvOc">Exportar ocorrências (CSV para Excel)</button>
         <div class="row"><button class="btn" data-a="csvFita">Fita de tempo (CSV)</button><button class="btn" data-a="csvAch">Perdidos e achados (CSV)</button></div>
+        ${adm ? '<button class="btn" data-a="novoCodigo">Gerar novo código de recuperação</button>' : ''}
         ${adm ? '<button class="btn" data-a="exportarModelo">Exportar só a configuração, como modelo (.json)</button>' : ''}
       </div>
       <p class="small muted">Recomenda-se exportar o evento completo no fim de cada período, como cópia de segurança.</p>
@@ -2733,11 +2739,12 @@ async function dialogoNovoEvento(aPartir){
       cfg.utilizadores = (cfg.utilizadores || []).filter(u => u.login !== login);
       cfg.utilizadores.unshift({ id: uid(), nome: v.anome || login, login, perfil: idPerfilAdmin(cfg), posto: cfg.postos[0]?.nome || '', salt, hash: hashPw(salt, v.apw) });
     }
+    const codNovo = aPartir ? null : definirCodigo(cfg);
     const ev = novoEstadoEvento(uid(), cfg);
     S.ev = ev; S.ver++; await guardarJa();
     try { localStorage.setItem('ro:ultimoEvento', ev.id); } catch(e){}
     fecharModal(); S.user = null; S.ws = false; try { sessionStorage.removeItem('ro:sessao'); } catch(e){}
-    render(); toast('Evento «'+v.nome+'» criado. Inicie sessão.');
+    render(); toast('Evento «'+v.nome+'» criado. Inicie sessão.'); if (codNovo) mostrarCodigo(codNovo);
   };
 }
 function dialogoServidor(){
@@ -3366,6 +3373,70 @@ document.addEventListener('input', e => { const t = e.target; if (t.dataset && t
 document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.rel){ clearTimeout(tRel); relGravar(t.dataset.rel, t.value); }
   const tb = t.closest && t.closest('.lebox'); if (tb && tb.dataset.lek && pode('relatorio')) gravarTabRel(tb); });
 
+/* ---------- recuperação do acesso ---------- */
+function mostrarCodigo(c){
+  const ev = C().evento.nome || 'evento';
+  const m = abrirModal({ titulo:'Código de recuperação', tam:'sm', corpo:`<p style="margin-top:0">Guarde este código num sítio seguro, fora deste dispositivo. É a única forma de repor o acesso se o utilizador ou a palavra-passe forem esquecidos. Não volta a ser mostrado.</p>
+    <div style="font:700 22px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.06em;text-align:center;padding:14px;border:2px dashed var(--border);border-radius:10px;user-select:all">${esc(c)}</div>
+    <p class="small muted">Evento: ${esc(ev)}</p>`,
+    rodape:`<button class="btn" id="codBaixar">Descarregar (.txt)</button><button class="btn pri" data-a="fecharModal">Já guardei</button>` });
+  m.querySelector('#codBaixar').onclick = () => baixar('codigo_recuperacao_' + slug(ev) + '.txt', `Braga - Eventos - Safety & Security\r\nEvento: ${ev}\r\nCódigo de recuperação: ${c}\r\nGerado em: ${fmtTS(now())}\r\n`, 'text/plain');
+}
+function admins(){ const ids = new Set(C().perfis.filter(p => p.config).map(p => p.id)); return C().utilizadores.filter(u => ids.has(u.perfil)); }
+function dialogoRecuperar(){
+  const cfg = C(), temCod = !!cfg.recuperacao, ligado = !!S.ev.sync?.url;
+  if (!temCod && ligado){
+    abrirModal({ titulo:'Repor o acesso', tam:'sm', corpo:'<p style="margin-top:0">Este evento está ligado a um servidor e não tem código de recuperação.</p><p>Peça a outro utilizador com perfil CCOM que reponha a sua palavra-passe em <b>Configuração › Utilizadores</b>. Os nomes de utilizador também estão aí.</p>', rodape:'<button class="btn pri" data-a="fecharModal">Fechar</button>' });
+    return;
+  }
+  const m = abrirModal({ titulo:'Repor o acesso', tam:'sm', corpo:`<form class="stack" autocomplete="off">
+    ${temCod ? `<p style="margin:0">Indique o <b>código de recuperação</b> que foi dado ao criar o evento.</p><label class="f req"><span>Código de recuperação</span><input class="inp" name="codigo" placeholder="XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" style="font-family:ui-monospace,monospace"></label>`
+      : `<div class="alert">Este evento foi criado antes de existirem códigos de recuperação e só existe neste dispositivo. Para confirmar, escreva o nome do evento exatamente como aparece: <b>${esc(cfg.evento.nome)}</b>. A reposição fica registada na fita de tempo e é criado um código de recuperação.</div><label class="f req"><span>Nome do evento</span><input class="inp" name="nomeEv"></label>`}
+    <div id="recErr"></div></form>`, rodape:`<button class="btn" data-a="fecharModal">Cancelar</button><button class="btn pri" id="recOk">Continuar</button>` });
+  let falhas = 0;
+  m.querySelector('#recOk').onclick = () => {
+    const v = valForm(m.querySelector('form'));
+    const ok = temCod ? hashPw(cfg.recuperacao.salt, normCodigo(v.codigo)) === cfg.recuperacao.hash : v.nomeEv === cfg.evento.nome;
+    if (!ok){ falhas++; m.querySelector('#recErr').innerHTML = `<div class="alert red">${temCod ? 'Código incorreto.' : 'O nome não corresponde.'}</div>`; if (falhas >= 5){ fecharModal(); toast('Demasiadas tentativas. Volte a tentar mais tarde.', true); } return; }
+    fecharModal(); passoNovaPw(temCod ? 'código de recuperação' : 'confirmação local do nome do evento');
+  };
+}
+function passoNovaPw(via){
+  const l = admins();
+  const m = abrirModal({ titulo:'Nova palavra-passe', tam:'sm', corpo:`<form class="stack" autocomplete="off">
+    ${l.length ? `<label class="f"><span>Utilizador (perfis com permissão de configurar)</span><select class="inp" name="uid">${l.map(u => `<option value="${esc(u.id)}">${esc(u.login)} · ${esc(u.nome)}</option>`).join('')}<option value="">Criar um utilizador CCOM novo</option></select></label>` : '<input type="hidden" name="uid" value="">'}
+    <div id="recNovo" ${l.length ? 'hidden' : ''} class="stack"><label class="f"><span>Nome</span><input class="inp" name="nome"></label><label class="f"><span>Utilizador</span><input class="inp" name="login" autocapitalize="none"></label></div>
+    <label class="f req"><span>Nova palavra-passe</span><input class="inp" type="password" name="pw" autocomplete="new-password"></label>
+    <label class="f req"><span>Repetir a palavra-passe</span><input class="inp" type="password" name="pw2" autocomplete="new-password"></label></form>`,
+    rodape:`<button class="btn" data-a="fecharModal">Cancelar</button><button class="btn pri" id="pwOk">Gravar e entrar</button>`,
+    aoAbrir: el => { const s = el.querySelector('[name=uid]'); if (s.tagName === 'SELECT') s.onchange = () => { el.querySelector('#recNovo').hidden = !!s.value; }; } });
+  m.querySelector('#pwOk').onclick = async () => {
+    const v = valForm(m.querySelector('form')), cfg = C();
+    if (v.pw.length < 4){ toast('A palavra-passe tem de ter pelo menos 4 caracteres.', true); return; }
+    if (v.pw !== v.pw2){ toast('As palavras-passe não coincidem.', true); return; }
+    let u;
+    if (v.uid) u = cfg.utilizadores.find(x => x.id === v.uid);
+    else {
+      const login = (v.login || '').trim().toLowerCase();
+      if (!login){ toast('Indique o nome de utilizador.', true); return; }
+      if (cfg.utilizadores.some(x => x.login === login)){ toast('Esse utilizador já existe.', true); return; }
+      u = { id: uid(), nome: v.nome || login, login, perfil: idPerfilAdmin(cfg), posto: cfg.postos[0]?.nome || '' }; cfg.utilizadores.push(u);
+    }
+    u.salt = uid(); u.hash = hashPw(u.salt, v.pw);
+    const cod = definirCodigo(cfg);
+    marcarCfg(); fecharModal();
+    entrarComo(u);
+    gravar('fita', { data: hojeISO(), hora: agoraHM(), num: proximoSeq('fita'), emissor: 'Aplicação', recetor: '', mensagem: `Acesso reposto ao utilizador «${u.login}» (${via}). Gerado novo código de recuperação.`, acao: '', ocorrencia: '', registadoPor: u.nome });
+    await guardarJa();
+    toast('Acesso reposto. O utilizador é «' + u.login + '».');
+    mostrarCodigo(cod);
+  };
+}
+Object.assign(ACOES, {
+  recuperar: () => dialogoRecuperar(),
+  novoCodigo: async () => { if (!await confirmar('Gerar um novo código de recuperação? O código anterior deixa de funcionar.', 'Gerar', false)) return; const c = definirCodigo(C()); marcarCfg(); mostrarCodigo(c); }
+});
+
 /* ---------- delegação de eventos ---------- */
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-a]'); if (!a) return;
@@ -3399,7 +3470,7 @@ document.addEventListener('submit', async e => {
   } else if (tipo === 'primeiroAdmin'){
     if (v.pw.length < 4){ toast('A palavra-passe tem de ter pelo menos 4 caracteres.', true); return; }
     const salt = uid(), u = { id: uid(), nome: v.nome, login: v.login.trim().toLowerCase(), perfil: idPerfilAdmin(C()), posto: v.posto, salt, hash: hashPw(salt, v.pw) };
-    C().utilizadores.push(u); marcarCfg(); await guardarJa(); entrarComo(u);
+    C().utilizadores.push(u); const cod = C().recuperacao ? null : definirCodigo(C()); marcarCfg(); await guardarJa(); entrarComo(u); if (cod) mostrarCodigo(cod);
   } else if (tipo === 'fita'){
     const h = normHora(v.hora); if (h === null){ toast('Hora inválida.', true); return; }
     if (!v.mensagem){ toast('Escreva a mensagem.', true); return; }
