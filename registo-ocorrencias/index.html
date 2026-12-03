@@ -874,6 +874,16 @@ details.relgrp>summary{cursor:pointer;list-style:none;font-size:14.5px}details.r
 .posto-ic{width:22px;height:22px;border-radius:50%;background:#12345a;color:#fff;border:2px solid #fff;box-shadow:0 0 0 1px #12345a;font:800 12px/18px system-ui;text-align:center}
 .meio-ic{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#1f6fb2;color:#fff;border:1px solid #fff;border-radius:4px;padding:1px 5px;font:700 11px/15px system-ui;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .meio-ic.aus{opacity:.55}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.tcard.alerta{border:2px solid #c0392b}
+.tps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.tp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:54px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:inherit;font:600 14px/1.2 system-ui;text-align:left;cursor:pointer;touch-action:manipulation}
+.tp span{font-weight:500;font-size:11px;opacity:.7}
+.tp.on{background:rgba(46,139,87,.14);border-color:#2e8b57}
+.tp.on span{opacity:1}
+.tp:disabled{opacity:.45;cursor:default}
+.tp:not(:disabled):not(.on):active{background:#12345a;color:#fff}
+@media (max-width:500px){.tgrid{grid-template-columns:1fr}.tps{grid-template-columns:repeat(2,1fr)}.tp{min-height:58px;font-size:15px}}
 .pt-arr{outline:3px solid #d98200;outline-offset:1px;border-radius:4px;cursor:grab;touch-action:none}
 .pt-circ{width:16px;height:16px;border-radius:50%;border:3px solid #d98200;box-shadow:0 0 0 1px #fff;cursor:grab;touch-action:none}
 .cam-barra{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
@@ -929,7 +939,7 @@ details.relgrp>summary{cursor:pointer;list-style:none;font-size:14.5px}details.r
 /* =========================================================================
    Braga - Eventos - Safety & Security · aplicação autónoma (funciona sem ligação)
    ========================================================================= */
-const VERSAO = '1.3.2';
+const VERSAO = '1.4';
 const ICONE = 'data:image/png;base64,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';
 const LIVRE = 'Disponível';
 
@@ -1053,12 +1063,12 @@ function configPadrao(){
     mapa: { fundo:'esri', urlCustom:'', atribCustom:'', centro:null, zoom:16, v2:true, v3:true }, camadas: []
   };
 }
-const PERMS = [['config','Configurar'],['abrir','Abrir ocorrências'],['ident','Identificação e local'],['meios','Meios'],['vitima','Vítima e destino'],['regPMA','Registo no PMA'],['encerrar','Encerrar'],['fita','Fita de tempo'],['achados','Achados'],['relatorio','Relatório final'],['moverMeios','Mover meios e pontos no mapa'],['eliminar','Eliminar']];
+const PERMS = [['config','Configurar'],['abrir','Abrir ocorrências'],['ident','Identificação e local'],['meios','Meios'],['vitima','Vítima e destino'],['regPMA','Registo no PMA'],['encerrar','Encerrar'],['fita','Fita de tempo'],['achados','Achados'],['relatorio','Relatório final'],['moverMeios','Mover meios e pontos no mapa'],['eliminar','Eliminar'],['soTerreno','Só «No terreno» (conta de equipa)']];
 function perfisPadrao(c){
-  const todos = PERMS.map(p => p[0]);
-  const P = (id, nome, pma, l) => ({ id, nome, pma: pma || '', ...Object.fromEntries(todos.map(k => [k, l.includes(k)])) });
+  const todos = PERMS.map(p => p[0]).filter(k => k !== 'soTerreno');
+  const P = (id, nome, pma, l) => ({ id, nome, pma: pma || '', ...Object.fromEntries(PERMS.map(([k]) => [k, l.includes(k)])) });
   return [P('ccom','CCOM','',todos), P('pco','PCO','',todos.filter(k => k !== 'config' && k !== 'eliminar' && k !== 'relatorio')), P('pce','PCE','',['abrir','ident','fita','achados']),
-    P('pma1','PMA1',c.pmas?.[0]?.nome,['abrir','ident','vitima','regPMA','encerrar']), P('pma2','PMA2',c.pmas?.[1]?.nome,['abrir','ident','vitima','regPMA','encerrar']), P('consulta','Consulta','',[])];
+    P('pma1','PMA1',c.pmas?.[0]?.nome,['abrir','ident','vitima','regPMA','encerrar']), P('pma2','PMA2',c.pmas?.[1]?.nome,['abrir','ident','vitima','regPMA','encerrar']), P('equipa','Equipa no terreno','',['meios','soTerreno']), P('consulta','Consulta','',[])];
 }
 function idPerfilAdmin(c){ return (c.perfis.find(p => p.config) || c.perfis[0]).id; }
 function completarConfig(c){
@@ -1073,6 +1083,9 @@ function completarConfig(c){
   const m0 = c.mapa || {}; if (!m0.v3 && (!m0.fundo || ['osm','voyager','carto'].includes(m0.fundo))) m0.fundo = 'esri';
   c.mapa = { ...configPadrao().mapa, ...m0, v2:true, v3:true };
   for (const pf of c.perfis) if (pf.relatorio === undefined) pf.relatorio = !!pf.config;
+  if (!c.alertas) c.alertas = { semChegada: 15, semSaida: 45 };
+  for (const pf of c.perfis) if (pf.soTerreno === undefined) pf.soTerreno = false;
+  if (!c._perfilEquipa){ c._perfilEquipa = true; if (!c.perfis.some(p => p.soTerreno || p.id === 'equipa')){ const e = { id:'equipa', nome:'Equipa no terreno', pma:'' }; for (const [k] of PERMS) e[k] = k === 'meios' || k === 'soTerreno'; c.perfis.push(e); } }
   for (const pf of c.perfis) if (pf.moverMeios === undefined) pf.moverMeios = !!(pf.config || pf.meios);
   return c;
 }
@@ -1190,6 +1203,7 @@ function estadoBase(o){
   if (o.reforcoDe){ if (o.sitMeio === LIVRE) return 'Encerrada'; if (o.sitMeio) return 'Em curso'; return 'Ativa'; }
   if (o.horaEnc) return 'Encerrada';
   if ((o.sitMeio && o.sitMeio !== LIVRE) || (o.entradaPMA && !o.saidaPMA) || (o.sitMeioEvac && o.sitMeioEvac !== LIVRE) || ehEvac(o.desfechoPMA)) return 'Em curso';
+  if (o.hSaida || o.hDisp) return 'Em curso';   // equipa já saiu do local: falta encerrar
   return 'Ativa';
 }
 function calcular(o, tip, loc, cfg){
@@ -1200,6 +1214,7 @@ function calcular(o, tip, loc, cfg){
     estado: estadoBase(o),
     duracao: (!o.reforcoDe && o.hora && o.horaEnc) ? difMin(o.hora, o.horaEnc) : null,
     resposta: (o.hora && o.horaChegada) ? difMin(o.hora, o.horaChegada) : null,
+    noLocal: (o.horaChegada && o.hSaida) ? (x => x > 720 ? null : x)(difMin(o.horaChegada, o.hSaida)) : null,
     permanencia: (o.entradaPMA && o.saidaPMA) ? (x => x > 720 ? null : x)(difMin(o.entradaPMA, o.saidaPMA)) : null
   };
 }
@@ -1805,7 +1820,28 @@ function setSyncEstado(cls, txt){
   el.className = 'pill ' + S.syncEstado.cls;
   el.innerHTML = '<span class="dot"></span>' + esc(S.syncEstado.txt) + (n && S.ev?.sync?.url ? ' · ' + n + ' por enviar' : '');
 }
-async function sincronizar(manual){
+/* sessão no servidor: o servidor verifica o utilizador e a palavra-passe e devolve uma senha temporária (24 h).
+   A palavra-passe fica só na memória desta sessão, para renovar a senha quando a ligação voltar. */
+async function loginServidor(ev, login, pw){
+  const url = ev.sync.url.replace(/\/+$/, '');
+  const r = await fetch(url + '/api/login', { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+    body: JSON.stringify({ evento: ev.id, chave: ev.sync.chave || '', login, pw }) });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 404 && /ainda não tem utilizadores/.test(j.erro || '')) return null;
+  if (!r.ok) throw new Error(j.erro || ('HTTP ' + r.status));
+  ev.sync.token = j.token; guardar(); return j.token;
+}
+function pedirPwServidor(){
+  if (S.pedidoPw || !S.user || MODAIS.length) return; S.pedidoPw = true;
+  const m = abrirModal({ titulo:'Entrar no servidor', tam:'sm', corpo:`<p style="margin-top:0">O servidor de sincronização pede a sua palavra-passe para continuar a partilhar os registos.</p><label class="f"><span>Palavra-passe de ${esc(S.user.login)}</span><input class="inp" type="password" name="pw" autocomplete="current-password"></label><div id="spErr"></div>`,
+    rodape:'<button class="btn" data-a="fecharModal">Agora não</button><button class="btn pri" id="spOk">Entrar</button>' });
+  m.querySelector('#spOk').onclick = async () => {
+    const pw = m.querySelector('[name=pw]').value;
+    try { await loginServidor(S.ev, S.user.login, pw); S.cred = { ev: S.ev.id, login: S.user.login, pw }; S.pedidoPw = false; fecharModal(); sincronizar(true); }
+    catch(e){ m.querySelector('#spErr').innerHTML = `<div class="alert red small">${esc(e.message)}</div>`; }
+  };
+}
+async function sincronizar(manual, repetir){
   const ev = S.ev; if (!ev || !ev.sync.url || aSincronizar) return false;
   aSincronizar = true;
   const t0 = now(), url = ev.sync.url.replace(/\/+$/, '');
@@ -1814,9 +1850,13 @@ async function sincronizar(manual){
   try {
     const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 15000);
     const r = await fetch(url + '/api/sync', { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, signal: ctl.signal,
-      body: JSON.stringify({ evento: ev.id, nome: ev.config.evento.nome, chave: ev.sync.chave || '', desde: ev.sync.rev || 0, registos, config: cfgEnv }) });
+      body: JSON.stringify({ evento: ev.id, nome: ev.config.evento.nome, chave: ev.sync.chave || '', token: ev.sync.token || '', desde: ev.sync.rev || 0, registos, config: cfgEnv }) });
     clearTimeout(to);
     const j = await r.json().catch(() => ({}));
+    if (r.status === 401 && j.login){
+      if (!repetir && S.cred && S.cred.ev === ev.id){ try { await loginServidor(ev, S.cred.login, S.cred.pw); aSincronizar = false; return await sincronizar(manual, true); } catch(e){} }
+      ev.sync.token = ''; setSyncEstado('err', 'Entre no servidor para sincronizar'); aSincronizar = false; pedirPwServidor(); return false;
+    }
     if (!r.ok) throw new Error(j.erro || ('HTTP ' + r.status));
     if (S.ev !== ev) return false;
     let mud = false;
@@ -1905,7 +1945,7 @@ async function arrancar(){
   S.ws = !S.user;
   render();
   setInterval(tique, 1000);
-  setInterval(() => { if (S.user && S.view === 'painel' && !MODAIS.length) renderSuave(); }, 30000);
+  setInterval(() => { if (S.user && (S.view === 'painel' || S.view === 'terreno') && !MODAIS.length) renderSuave(); }, 30000);
 }
 async function carregarEvento(id){
   const ev = await DB.get('ev:'+id);
@@ -1969,6 +2009,7 @@ const VIEWS = {
   painel:      { t:'Painel',              ic:'▦' },
   mapa:        { t:'Mapa',                ic:'⌖' },
   ocorrencias: { t:'Ocorrências',         ic:'✚' },
+  terreno:     { t:'No terreno',          ic:'⏱' },
   fita:        { t:'Fita de tempo',       ic:'☰' },
   achados:     { t:'Perdidos e achados',  ic:'◫' },
   dispositivo: { t:'Dispositivo',         ic:'⛟' },
@@ -1985,8 +2026,9 @@ function render(){
   destruirMapas();
   if (!S.user){ app.innerHTML = ecraLogin(); return; }
   if ((VIEWS[S.view]?.admin && !pode('config')) || (VIEWS[S.view]?.perm && !pode(VIEWS[S.view].perm))) S.view = 'painel';
+  if (soTerreno()) S.view = 'terreno';
   const ev = C().evento;
-  const nav = Object.entries(VIEWS).filter(([k,v]) => (!v.admin || pode('config')) && (!v.perm || pode(v.perm)));
+  const nav = Object.entries(VIEWS).filter(([k,v]) => (!v.admin || pode('config')) && (!v.perm || pode(v.perm)) && (!soTerreno() || k === 'terreno'));
   app.innerHTML = `<div class="layout">
     <aside class="side">
       <div class="brand"><b>${esc(ev.nome || 'Evento sem nome')}</b><span>${esc(ev.municipio)}${ev.municipio?' · ':''}${fmtData(ev.dataInicio)}${ev.dataFim && ev.dataFim !== ev.dataInicio ? ' a '+fmtData(ev.dataFim) : ''}</span></div>
@@ -2014,6 +2056,7 @@ function renderView(){
     case 'painel': return vPainel();
     case 'mapa': return vMapa();
     case 'ocorrencias': return vOcorrencias();
+    case 'terreno': return vTerreno();
     case 'fita': return vFita();
     case 'achados': return vAchados();
     case 'dispositivo': return vDispositivo();
@@ -2101,6 +2144,99 @@ function ecraLogin(){
 /* =========================================================================
    PAINEL
    ========================================================================= */
+/* ---------- tempos no terreno: um toque grava a hora e quem a registou ---------- */
+const MOTIVOS_SAIDA = { recusa: 'Recusa da vítima', pma: 'Evacuação para PMA', hospital: 'Evacuação para hospital', resolvido: 'Resolvido no local' };
+const PASSOS = [
+  { id:'caminho', k:'hCaminho', by:'porCaminho', l:'A caminho' },
+  { id:'local', k:'horaChegada', by:'porChegada', l:'No local' },
+  { id:'recusa', k:'hSaida', by:'porSaida', l:'Saída: recusa', mot:'recusa' },
+  { id:'pma', k:'hSaida', by:'porSaida', l:'Saída: PMA', mot:'pma' },
+  { id:'hospital', k:'hSaida', by:'porSaida', l:'Saída: hospital', mot:'hospital' },
+  { id:'disp', k:'hDisp', by:'porDisp', l:'Disponível' }
+];
+function minDesde(o, h){
+  if (!h || !o.data || !o.hora) return null;
+  const b = new Date(o.data + 'T' + o.hora); let t = new Date(o.data + 'T' + h);
+  if (isNaN(b) || isNaN(t)) return null; if (t < b) t = new Date(t.getTime() + 86400000);
+  return (Date.now() - t.getTime()) / 60000;
+}
+function alertaTempo(o){
+  const a = C().alertas || {}, ch = Number(a.semChegada) || 0, sa = Number(a.semSaida) || 0;
+  if (!o.meio || o.horaEnc || o.hDisp || o.hSaida || o.sitMeio === LIVRE) return null;
+  if (!o.horaChegada){ const m = minDesde(o, o.hCaminho || o.hora); if (ch && m != null && m > ch && m < 720) return { t:'chegada', min: Math.round(m) }; return null; }
+  const m = minDesde(o, o.horaChegada); if (sa && m != null && m > sa && m < 720) return { t:'saida', min: Math.round(m) };
+  return null;
+}
+function alertasTempo(){ const d = D(); return d.todas.filter(o => d.calc.get(o.id).estado !== 'Encerrada').map(o => ({ o, a: alertaTempo(o) })).filter(x => x.a); }
+const txtAlerta = a => a.t === 'chegada' ? `sem hora de chegada há ${a.min} min` : `no local há ${a.min} min sem hora de saída`;
+function sitDe(re, fallback){ return C().situacoesMeio.find(x => re.test(norm(x))) || fallback; }
+function soTerreno(){ return !!(S.user && perfilU()?.soTerreno); }
+function chaveMeuMeio(){ return 'ro.meuMeio.' + (S.ev?.id || ''); }
+function lerMeuMeio(){ if (soTerreno() && S.user.meio) return S.user.meio; try { return localStorage.getItem(chaveMeuMeio()) || ''; } catch(e){ return S.meuMeio || ''; } }
+function marcarPasso(id, passo){
+  const o = S.ev.registos.ocorrencias[id]; if (!o || !pode('meios')) return;
+  const p = PASSOS.find(x => x.id === passo); if (!p) return;
+  if (!o.meio){ toast('Indique primeiro o meio desta ocorrência.', true); return; }
+  const h = agoraHM(), quem = S.user.nome, v = { id, [p.k]: h, [p.by]: quem };
+  if (p.id === 'caminho') v.sitMeio = sitDe(/caminho/, o.sitMeio);
+  if (p.id === 'local'){ v.sitMeio = sitDe(/local/, o.sitMeio); }
+  if (p.mot){ v.saidaMotivo = p.mot;
+    if (p.mot === 'recusa'){ v.sitMeio = LIVRE; v.hDisp = h; v.porDisp = quem; if (!o.destino){ const r = destinosLista().find(x => /recus/.test(norm(x))); if (r) v.destino = r; } }
+    else v.sitMeio = sitDe(/evac/, o.sitMeio);
+    if (p.mot === 'pma' && !o.destino && C().pmas.length === 1) v.destino = C().pmas[0].nome;
+  }
+  if (p.id === 'disp') v.sitMeio = LIVRE;
+  gravar('ocorrencias', v, o);
+  toast(`Nº ${o.num || ('reforço de ' + o.reforcoDe)} · ${o.meio}: ${p.l.toLowerCase()} às ${h}.`);
+  renderSuave();
+}
+function editarPasso(id, k){
+  const o = S.ev.registos.ocorrencias[id]; if (!o) return;
+  const nomes = { hCaminho:'A caminho', horaChegada:'Chegada ao local', hSaida:'Saída do local', hDisp:'Meio disponível' };
+  const by = { hCaminho:'porCaminho', horaChegada:'porChegada', hSaida:'porSaida', hDisp:'porDisp' }[k];
+  const m = abrirModal({ titulo: esc(nomes[k]) + ' · nº ' + esc(o.num || o.reforcoDe), tam:'sm',
+    corpo: `<p class="small muted" style="margin-top:0">Registado às ${esc(o[k])}${o[by] ? ' por ' + esc(o[by]) : ''}. Corrija a hora ou apague o registo.</p><label class="f"><span>Hora</span>${campoHora('h', o[k])}</label>`,
+    rodape: `<button class="btn dng" id="tpDel">Apagar</button><button class="btn" data-a="fecharModal">Cancelar</button><button class="btn pri" id="tpOk">Gravar</button>` });
+  m.querySelector('#tpOk').onclick = () => { const h = normHora(m.querySelector('[name=h]').value); if (!h){ toast('Hora inválida. Use hh:mm.', true); return; } gravar('ocorrencias', { id, [k]: h, [by]: S.user.nome }, o); fecharModal(); renderSuave(); };
+  m.querySelector('#tpDel').onclick = () => { const v = { id, [k]: '', [by]: '' }; if (k === 'hSaida') v.saidaMotivo = ''; gravar('ocorrencias', v, o); fecharModal(); renderSuave(); };
+}
+function cartaoTerreno(o, d, ed){
+  const c = d.calc.get(o.id), al = alertaTempo(o);
+  const feito = p => p.mot ? (o.hSaida && o.saidaMotivo === p.mot) : !!o[p.k];
+  const outraSaida = p => p.mot && o.hSaida && o.saidaMotivo !== p.mot;
+  const bts = PASSOS.map(p => {
+    if (feito(p)) return `<button type="button" class="tp on" ${ed ? `data-a="tpEditar" data-id="${o.id}" data-k="${p.k}"` : 'disabled'}><b>${esc(p.l)}</b><span>${esc(o[p.k])}${o[p.by] ? ' · ' + esc(o[p.by]) : ''}</span></button>`;
+    if (outraSaida(p)) return '';
+    return `<button type="button" class="tp" ${ed && o.meio ? `data-a="tpMarcar" data-id="${o.id}" data-p="${p.id}"` : 'disabled'}><b>${esc(p.l)}</b><span>tocar para registar</span></button>`;
+  }).join('');
+  const meioSel = !o.meio && ed ? `<label class="f" style="margin:8px 0 0"><span>Meio</span><select class="inp" data-tpmeio="${o.id}">${opts(meiosPresentes().map(m => m.indicativo), '')}</select></label>` : '';
+  return `<div class="card tcard${al ? ' alerta' : ''}">
+    <div class="row between" style="align-items:flex-start;gap:8px"><div><b class="num">Nº ${esc(o.num || '')}</b>${o.reforcoDe ? ` <span class="small muted">reforço do nº ${esc(o.reforcoDe)}</span>` : ''} · ${badge(c.estado, clsEstado(c.estado))}
+      <div class="small">${esc(o.tipologia || '')}${o.local ? ' · ' + esc(o.local) : ''}</div>
+      <div class="small muted">Registo ${esc(o.hora)} · ${o.meio ? '<b>' + esc(o.meio) + '</b>' : 'sem meio'}${o.saidaMotivo ? ' · ' + esc(MOTIVOS_SAIDA[o.saidaMotivo] || o.saidaMotivo) : ''}</div></div>
+      ${soTerreno() ? '' : `<button class="btn sm" data-a="abrirOc" data-id="${o.id}">Ficha</button>`}</div>
+    ${al ? `<div class="alert small" style="margin:8px 0 0">⚠ ${esc(txtAlerta(al))}</div>` : ''}
+    ${meioSel}
+    <div class="tps">${bts}</div>
+    ${o.hDisp && !o.horaEnc && !o.reforcoDe && !soTerreno() ? `<div class="small muted" style="margin-top:6px">Meio disponível. Falta encerrar a ocorrência${pode('encerrar') ? ': abra a ficha e use «Encerrar ocorrência».' : ' (CCOM/PCO).'}</div>` : ''}
+  </div>`;
+}
+function vTerreno(){
+  const cfg = C(), d = D(), ed = pode('meios');
+  const meu = lerMeuMeio();
+  let l = d.todas.filter(o => d.calc.get(o.id).estado !== 'Encerrada' && (o.meio || !o.reforcoDe));
+  if (meu) l = l.filter(o => o.meio === meu);
+  if (soTerreno()) l = l.filter(o => !o.hDisp && o.sitMeio !== LIVRE);
+  l.sort((a, b) => (!!alertaTempo(b) - !!alertaTempo(a)) || (dtOc(b) > dtOc(a) ? 1 : -1));
+  const al = cfg.alertas || {};
+  return `<div class="card" style="margin-bottom:12px"><div class="row between" style="flex-wrap:wrap;gap:8px">
+      <div><h3 style="margin:0">Tempos no terreno</h3><div class="small muted">Um toque grava a hora atual e o seu nome. Toque num tempo já registado para o corrigir.</div></div>
+      ${soTerreno() && S.user.meio ? `<div class="pill" style="font-size:15px"><b>${esc(S.user.meio)}</b></div>` : `<label class="f" style="margin:0;min-width:220px"><span>Mostrar</span><select class="inp" data-a2="meuMeio">${opts([{v:'',l:'Todos os meios'}, ...meiosPresentes().map(m => ({ v:m.indicativo, l:'Só ' + m.indicativo + (m.entidade ? ' · ' + m.entidade : '') }))], meu, false)}</select></label>`}</div>
+    ${pode('config') ? `<div class="row small" style="margin-top:10px;gap:8px;flex-wrap:wrap;align-items:center">Alertar quando um meio está <input class="inp num" type="number" min="0" style="width:70px" data-alerta="semChegada" value="${esc(al.semChegada ?? 15)}"> min sem hora de chegada, ou <input class="inp num" type="number" min="0" style="width:70px" data-alerta="semSaida" value="${esc(al.semSaida ?? 45)}"> min no local sem hora de saída (0 desliga).</div>` : ''}
+    ${soTerreno() ? '<div class="small muted" style="margin-top:8px">Aqui aparecem as ocorrências atribuídas a este meio pelo posto de comando. Registe cada passo no momento em que acontece.</div>' : ''}
+    ${!ed ? '<div class="alert small" style="margin-top:10px">O seu perfil só pode consultar. Para registar tempos é precisa a permissão «Meios».</div>' : ''}</div>
+  ${l.length ? `<div class="tgrid">${l.map(o => cartaoTerreno(o, d, ed)).join('')}</div>` : `<div class="empty">${meu ? 'O meio ' + esc(meu) + ' não tem ocorrências em aberto.' : 'Não há ocorrências em aberto.'}</div>`}`;
+}
 function vPainel(){
   const cfg = C(), d = D(), ev = cfg.evento;
   const P = d.princ;
@@ -2141,6 +2277,7 @@ function vPainel(){
   <div class="card" style="margin-bottom:14px"><div class="row between"><div><h2>${esc(ev.nome)} — painel de situação</h2>
     <div class="small muted">${[ev.municipio, fmtData(ev.dataInicio) + (ev.dataFim && ev.dataFim!==ev.dataInicio ? ' a '+fmtData(ev.dataFim) : ''), ev.coordenador && 'Coordenação: '+ev.coordenador, ev.cmdPolicial && 'Comando do dispositivo policial: '+ev.cmdPolicial, ev.cmdSocorro && 'Comando do dispositivo de socorro: '+ev.cmdSocorro].filter(Boolean).map(esc).join('  ·  ')}</div>
     <div class="small muted">${[ev.contactoPCE && 'Posto de Coordenação: '+ev.contactoPCE, ev.contactoPCO && 'Posto de Comando: '+ev.contactoPCO].filter(Boolean).map(esc).join('  ·  ')}</div></div></div></div>
+  ${(() => { const al = alertasTempo(); return al.length ? `<div class="alert" style="margin-bottom:14px"><b>${al.length === 1 ? '1 ocorrência com tempo em falta' : al.length + ' ocorrências com tempos em falta'}:</b> ${al.slice(0, 8).map(x => `<button class="btn sm" data-a="abrirOc" data-id="${x.o.id}" style="margin:2px">nº ${esc(x.o.num || x.o.reforcoDe)} · ${esc(x.o.meio)} · ${esc(txtAlerta(x.a))}</button>`).join(' ')}${al.length > 8 ? ' …' : ''} <button class="btn sm pri" data-a="ir" data-v="terreno" style="margin:2px">Abrir «No terreno»</button></div>` : ''; })()}
   <div class="grid g4">
     <div class="card kpi"><span class="lbl">Total de ocorrências</span><span class="val">${P.length}</span><span class="sub">${perC.map(x => esc(x.p.nome)+' <b>'+x.n+'</b>').join(' · ') || 'sem períodos definidos'}</span></div>
     <div class="card kpi red"><span class="lbl">Ativas</span><span class="val">${nAt}</span><span class="sub">sem meio a caminho nem no local</span></div>
@@ -2304,7 +2441,11 @@ function abrirOc(id, preset = {}){
     <fieldset><legend>Meio de assistência</legend><div class="fg">
       <label class="f s2"><span>Meio</span><select class="inp" name="meio" ${dM}>${opts(meioOpts, o.meio)}</select></label>
       <label class="f"><span>Situação do meio</span><select class="inp" name="sitMeio" ${dM}>${opts(cfg.situacoesMeio, o.sitMeio)}</select></label>
+      <label class="f"><span>A caminho</span>${campoHora('hCaminho', o.hCaminho, dM)}</label>
       <label class="f"><span>Chegada ao local</span>${campoHora('horaChegada', o.horaChegada, dM)}</label>
+      <label class="f"><span>Saída do local</span>${campoHora('hSaida', o.hSaida, dM)}</label>
+      <label class="f"><span>Motivo da saída</span><select class="inp" name="saidaMotivo" ${dM}>${opts([{v:'recusa',l:'Recusa da vítima'},{v:'pma',l:'Evacuação para PMA'},{v:'hospital',l:'Evacuação para hospital'},{v:'resolvido',l:'Resolvido no local'}], o.saidaMotivo || '')}</select></label>
+      <label class="f"><span>Meio disponível</span>${campoHora('hDisp', o.hDisp, dM)}</label>
     </div>
     ${ex ? `<div style="margin-top:10px"><div class="row between"><span class="small muted"><b>Reforços de meios</b> (${refs.length})</span>${pode('meios') ? `<button type="button" class="btn sm" data-a="novoReforco" data-num="${esc(o.num)}">+ Reforço</button>` : ''}</div>
       ${refs.length ? `<table class="tbl" style="margin-top:6px"><tbody>${refs.map(r => `<tr class="click" data-a="abrirOc" data-id="${r.id}"><td class="num">${esc(r.hora)}</td><td><b>${esc(r.meio)}</b></td><td>${r.sitMeio ? badge(r.sitMeio, clsSit(r.sitMeio)) : ''}</td><td class="muted">${esc(r.obs)}</td></tr>`).join('')}</tbody></table>` : ''}</div>` : ''}
@@ -2376,7 +2517,7 @@ function derivadosOc(el){
 }
 function lerOc(el){
   const v = valForm(el), erros = [];
-  for (const k of ['hora','horaChegada','entradaPMA','saidaPMA','horaEnc']){ if (k in v){ const n = normHora(v[k]); if (n === null) erros.push('Hora inválida em «'+(el.querySelector(`[name=${k}]`).closest('label').querySelector('span').textContent)+'». Use hh:mm.'); else v[k] = n; } }
+  for (const k of ['hora','hCaminho','horaChegada','hSaida','hDisp','entradaPMA','saidaPMA','horaEnc']){ if (k in v){ const n = normHora(v[k]); if (n === null) erros.push('Hora inválida em «'+(el.querySelector(`[name=${k}]`).closest('label').querySelector('span').textContent)+'». Use hh:mm.'); else v[k] = n; } }
   if ('idade' in v){ v.idade = v.idade === '' ? null : Math.round(Number(v.idade)); if (v.idade != null && (isNaN(v.idade) || v.idade < 0 || v.idade > 120)) erros.push('Idade inválida.'); }
   if ('lat' in v){ v.lat = v.lat === '' ? null : Number(v.lat); v.lng = v.lng === '' ? null : Number(v.lng); v.quadricula = v.lat != null ? poligonoEm(v.lat, v.lng, 'grelha') : ''; }
   return { v, erros };
@@ -2450,7 +2591,11 @@ function abrirReforco(o, ex){
       <label class="f req"><span>Hora</span>${campoHora('hora', o.hora, dis)}</label>
       <label class="f req s2"><span>Meio</span><select class="inp" name="meio" ${dis}>${opts(meioOpts, o.meio)}</select></label>
       <label class="f"><span>Situação do meio</span><select class="inp" name="sitMeio" ${dis}>${opts(cfg.situacoesMeio, o.sitMeio)}</select></label>
+      <label class="f"><span>A caminho</span>${campoHora('hCaminho', o.hCaminho, dis)}</label>
       <label class="f"><span>Chegada ao local</span>${campoHora('horaChegada', o.horaChegada, dis)}</label>
+      <label class="f"><span>Saída do local</span>${campoHora('hSaida', o.hSaida, dis)}</label>
+      <label class="f"><span>Motivo da saída</span><select class="inp" name="saidaMotivo" ${dis}>${opts([{v:'recusa',l:'Recusa da vítima'},{v:'pma',l:'Evacuação para PMA'},{v:'hospital',l:'Evacuação para hospital'},{v:'resolvido',l:'Resolvido no local'}], o.saidaMotivo || '')}</select></label>
+      <label class="f"><span>Meio disponível</span>${campoHora('hDisp', o.hDisp, dis)}</label>
       <label class="f s2"><span>Destino</span><select class="inp" name="destino" ${dis}>${opts(destinosLista(), o.destino)}</select></label>
       <label class="f s4"><span>Observações</span><textarea class="inp" name="obs" rows="2" ${dis}>${esc(o.obs)}</textarea></label>
     </div><div id="ocAvisos"></div>
@@ -2614,10 +2759,10 @@ function vEstatistica(){
   const meioRows = meiosN.map(m => { const a = P.filter(o => o.meio === m).length, r = R.filter(o => o.meio === m).length, ev = P.filter(o => o.meioEvac === m).length; return { m, a, r, ev, t:a+r+ev }; });
   const maxM = Math.max(1, ...meioRows.map(x => x.t));
   // tempos
-  const tempos = (lista) => { const dur = [], res = [], perm = [];
-    for (const o of lista){ const k = c(o); if (k.duracao != null && k.duracao <= 720) dur.push(k.duracao); if (k.resposta != null && k.resposta <= 720) res.push(k.resposta); if (k.permanencia != null && k.permanencia <= 720) perm.push(k.permanencia); }
+  const tempos = (lista) => { const dur = [], res = [], perm = [], loc = [];
+    for (const o of lista){ const k = c(o); if (k.duracao != null && k.duracao <= 720) dur.push(k.duracao); if (k.resposta != null && k.resposta <= 720) res.push(k.resposta); if (k.permanencia != null && k.permanencia <= 720) perm.push(k.permanencia); if (k.noLocal != null) loc.push(k.noLocal); }
     const f = a => a.length ? `${fmtMin(media(a))} <span class="muted">(${fmtMin(mediana(a))}; n=${a.length})</span>` : '<span class="muted">n.d.</span>';
-    return [f(res), f(dur), f(perm)]; };
+    return [f(res), f(dur), f(perm), f(loc)]; };
   const todosPer = cfg.periodos.map(p => ({ p, l: d.todas.filter(o => naPeriodo(o, p)) }));
   const temposRows = [...todosPer.map(x => ({ n:x.p.nome, t:tempos(x.l) })), { n:'Total', t:tempos(d.todas) }];
   // incompletos
@@ -2644,8 +2789,8 @@ function vEstatistica(){
     <div class="stack">
       <div class="card"><h3>Postos médicos avançados</h3><div class="scroll"><table class="tbl"><thead><tr><th>PMA</th><th class="r">Encaminh.</th><th class="r">Entradas</th><th class="r">No PMA</th><th class="r">Evac.</th><th class="r">Altas</th></tr></thead><tbody>${pmaRows || '<tr><td colspan="6" class="muted">Sem PMA.</td></tr>'}</tbody></table></div></div>
       <div class="card"><h3>Desfecho no PMA</h3><table class="tbl"><thead><tr><th>Desfecho</th><th class="r">Total</th><th class="r">% das entradas</th></tr></thead><tbody>${desf}</tbody></table></div>
-      <div class="card"><h3>Tempos médios <span style="text-transform:none;font-weight:500">· média (mediana)</span></h3><div class="scroll"><table class="tbl"><thead><tr><th>Período</th><th>Tempo de resposta</th><th>Duração da ocorrência</th><th>Permanência no PMA</th></tr></thead><tbody>${temposRows.map(x => `<tr><td>${esc(x.n)}</td><td>${x.t[0]}</td><td>${x.t[1]}</td><td>${x.t[2]}</td></tr>`).join('')}</tbody></table></div>
-        <div class="small muted" style="margin-top:6px">Resposta: do registo à chegada do meio ao local. Duração: do registo ao encerramento. Valores acima de 12 h excluídos como erro de registo.</div></div>
+      <div class="card"><h3>Tempos médios <span style="text-transform:none;font-weight:500">· média (mediana)</span></h3><div class="scroll"><table class="tbl"><thead><tr><th>Período</th><th>Tempo de resposta</th><th>Tempo no local</th><th>Duração da ocorrência</th><th>Permanência no PMA</th></tr></thead><tbody>${temposRows.map(x => `<tr><td>${esc(x.n)}</td><td>${x.t[0]}</td><td>${x.t[3]}</td><td>${x.t[1]}</td><td>${x.t[2]}</td></tr>`).join('')}</tbody></table></div>
+        <div class="small muted" style="margin-top:6px">Resposta: do registo à chegada do meio ao local. Tempo no local: da chegada à saída do local. Duração: do registo ao encerramento. Valores acima de 12 h excluídos como erro de registo.</div></div>
     </div>
   </div>
   <div class="grid g2" style="margin-top:14px">
@@ -2778,7 +2923,7 @@ function corpoSec(sec){
   if (!S.cfgEd || S.cfgEd.id !== sec.id){
     S.cfgEd = { id: sec.id, rows: sec.simples ? cfg[sec.id].map(v => ({ v })) : sec.users ? cfg.utilizadores.map(u => ({ ...u, pw:'' })) : clone(cfg[sec.id]) };
   }
-  const cols = sec.users ? [['nome','Nome'],['login','Utilizador'],['perfil','Perfil','select',() => C().perfis.map(p => p.id)],['posto','Posto','select',() => C().postos.map(p => p.nome)],['pw','Nova palavra-passe','password']] : sec.simples ? [['v', sec.simples]] : sec.cols;
+  const cols = sec.users ? [['nome','Nome'],['login','Utilizador'],['perfil','Perfil','select',() => C().perfis.map(p => p.id)],['posto','Posto','select',() => C().postos.map(p => p.nome)],['meio','Meio (conta de equipa)','select',() => C().meios.map(m => m.indicativo)],['pw','Nova palavra-passe','password']] : sec.simples ? [['v', sec.simples]] : sec.cols;
   const rows = S.cfgEd.rows;
   const cel = (c, r, i) => {
     const [k,,t='text',fn] = c, v = r[k] ?? '';
@@ -2826,9 +2971,10 @@ function gravarCfg(){
       if (!r.hash && !r.pw){ toast('Defina a palavra-passe de '+r.login+'.', true); return; }
       if (r.pw && r.pw.length < 4){ toast('A palavra-passe de '+r.login+' tem de ter pelo menos 4 caracteres.', true); return; }
       if (!cfg.perfis.some(p => p.id === r.perfil)){ toast('Escolha o perfil de '+r.login+'.', true); return; }
+      if (cfg.perfis.find(p => p.id === r.perfil)?.soTerreno && !r.meio){ toast('Indique o meio da conta de equipa '+r.login+'.', true); return; }
     }
     if (!rows.some(r => cfg.perfis.find(p => p.id === r.perfil)?.config)){ toast('Tem de existir pelo menos um utilizador com permissão para configurar.', true); return; }
-    cfg.utilizadores = rows.map(r => { const u = { id: r.id || uid(), nome: r.nome || r.login, login: r.login, perfil: r.perfil, posto: r.posto || '' };
+    cfg.utilizadores = rows.map(r => { const u = { id: r.id || uid(), nome: r.nome || r.login, login: r.login, perfil: r.perfil, posto: r.posto || '', meio: r.meio || '' };
       if (r.pw){ u.salt = uid(); u.hash = hashPw(u.salt, r.pw); } else { u.salt = r.salt; u.hash = r.hash; } return u; });
     S.cfgEd = null; refrescarUser();
   } else if (sec.simples){
@@ -2913,8 +3059,8 @@ function vDados(){
    ========================================================================= */
 function csvOcorrencias(){
   const d = D();
-  const cab = ['Nº','Reforço da ocorrência nº','Posto','Nº PMA','Data','Hora','Natureza','Tipologia','Local','Setor','Meio de assistência','Situação do meio','Chegada ao local','Nome','Sexo','Idade','Escalão etário','Destino','Estado','Entrada no PMA','Desfecho no PMA','Hora de saída','Destino da evacuação','Meio de evacuação','Situação do meio de evacuação','Acompanhado por','Hora de encerramento','Duração','Tempo de resposta (min)','Observações','Última alteração','Alterado por'];
-  const l = d.todas.map(o => { const c = d.calc.get(o.id); return [o.reforcoDe ? '' : o.num, o.reforcoDe || '', o.posto, o.numPMA, fmtData(o.data), o.hora, c.natureza, o.tipologia, o.local, c.setor, o.meio, o.sitMeio, o.horaChegada, o.nome, o.sexo, o.idade, o.reforcoDe ? '' : c.escalao, o.destino, c.estado, o.entradaPMA, o.desfechoPMA, o.saidaPMA, o.destinoEvac, o.meioEvac, o.sitMeioEvac, o.acompanhado, o.horaEnc, fmtDur(c.duracao), c.resposta ?? '', o.obs, fmtTS(o._u), o._by]; });
+  const cab = ['Nº','Reforço da ocorrência nº','Posto','Nº PMA','Data','Hora','Natureza','Tipologia','Local','Setor','Meio de assistência','Situação do meio','A caminho','Chegada ao local','Saída do local','Motivo da saída','Meio disponível','Nome','Sexo','Idade','Escalão etário','Destino','Estado','Entrada no PMA','Desfecho no PMA','Hora de saída','Destino da evacuação','Meio de evacuação','Situação do meio de evacuação','Acompanhado por','Hora de encerramento','Duração','Tempo de resposta (min)','Observações','Última alteração','Alterado por'];
+  const l = d.todas.map(o => { const c = d.calc.get(o.id); return [o.reforcoDe ? '' : o.num, o.reforcoDe || '', o.posto, o.numPMA, fmtData(o.data), o.hora, c.natureza, o.tipologia, o.local, c.setor, o.meio, o.sitMeio, o.hCaminho, o.horaChegada, o.hSaida, MOTIVOS_SAIDA[o.saidaMotivo] || o.saidaMotivo || '', o.hDisp, o.nome, o.sexo, o.idade, o.reforcoDe ? '' : c.escalao, o.destino, c.estado, o.entradaPMA, o.desfechoPMA, o.saidaPMA, o.destinoEvac, o.meioEvac, o.sitMeioEvac, o.acompanhado, o.horaEnc, fmtDur(c.duracao), c.resposta ?? '', o.obs, fmtTS(o._u), o._by]; });
   baixar('ocorrencias_' + slug(C().evento.nome) + '.csv', csv([cab, ...l]), 'text/csv;charset=utf-8');
 }
 function csvFita(){ baixar('fita_de_tempo_' + slug(C().evento.nome) + '.csv', csv([['Nº','Data','Hora','Emissor','Recetor','Mensagem / comunicação','Ação / decisão','Nº ocorrência','Registado por'], ...lista('fita').sort((a,b)=>(a.num||0)-(b.num||0)).map(r => [r.num, fmtData(r.data), r.hora, r.emissor, r.recetor, r.mensagem, r.acao, r.ocorrencia, r.registadoPor || r._by])]), 'text/csv;charset=utf-8'); }
@@ -2957,6 +3103,8 @@ const ACOES = {
   importarCamada: () => importarCamada(),
   importarPosicoes: () => importarPosicoes(),
   corrigirTipos: () => { const sug = sugestoesTipo(C().meios.filter(m => m.presente && grupoDoMeio(m) === null)); for (const [m, t] of sug) m.tipo = t; if (sug.length){ marcarCfg(); toast(sug.length === 1 ? 'Tipo de meio corrigido.' : sug.length + ' tipos de meio corrigidos.'); render(); } },
+  tpMarcar: b => marcarPasso(b.dataset.id, b.dataset.p),
+  tpEditar: b => editarPasso(b.dataset.id, b.dataset.k),
   camToggle: b => setCam(b.dataset.k, !b.classList.contains('on')),
   moverMeiosToggle: () => { S.moverMeios = !S.moverMeios; S.posMeio = ''; if (S.moverMeios) S.posLocal = ''; redesenharMain(); },
   exportarPosicoes: () => exportarPosicoes(),
@@ -3045,6 +3193,9 @@ function dialogoServidor(){
   const m = abrirModal({ titulo:'Obter evento de um servidor', tam:'sm', corpo:`<form class="stack" autocomplete="off">
     <label class="f"><span>Endereço do servidor</span><input class="inp" name="url" placeholder="http://192.168.1.10:8080" value="${location.protocol.startsWith('http') && !/github\.io$/.test(location.hostname) ? esc(location.origin) : ''}"></label>
     <label class="f"><span>Chave de acesso (se existir)</span><input class="inp" type="password" name="chave"></label>
+    <label class="f"><span>Utilizador</span><input class="inp" name="login" autocomplete="username" autocapitalize="none"></label>
+    <label class="f"><span>Palavra-passe</span><input class="inp" type="password" name="pw" autocomplete="current-password"></label>
+    <div class="small muted">O utilizador e a palavra-passe são os deste evento (por exemplo, a conta da equipa). O servidor só entrega a cada conta o que ela pode ver.</div>
     <div id="srvLista"></div></form>`, rodape:`<button class="btn" data-a="fecharModal">Cancelar</button><button class="btn pri" id="srvOk">Procurar eventos</button>` });
   m.querySelector('#srvOk').onclick = async () => {
     const v = valForm(m.querySelector('form')); const url = v.url.replace(/\/+$/, '');
@@ -3059,9 +3210,16 @@ function dialogoServidor(){
         else { S.ev = novoEstadoEvento(id, configPadrao()); S.ev.cfgU = 0; }
         S.ev.sync = { url, chave: v.chave, auto: true, rev: 0, ultima: null };
         S.ver++;
+        const login = (v.login || '').trim().toLowerCase();
+        if (login){ try { await loginServidor(S.ev, login, v.pw); S.cred = { ev: id, login, pw: v.pw }; } catch(e){ box.insertAdjacentHTML('afterbegin', `<div class="alert red small">${esc(e.message)}</div>`); return; } }
+        S.pedidoPw = true;   // aqui ainda não há sessão local: o pedido de palavra-passe não faz sentido
         const ok = await sincronizar(true);
-        if (!ok) return;
-        await guardarJa(); fecharModal(); S.user = null; S.ws = false; render();
+        S.pedidoPw = false;
+        if (!ok){ if (!login) box.insertAdjacentHTML('afterbegin', '<div class="alert small">Este evento pede utilizador e palavra-passe.</div>'); return; }
+        await guardarJa(); fecharModal(); S.user = null; S.ws = false;
+        const u = login && C().utilizadores.find(x => x.login === login);
+        if (u && hashPw(u.salt, v.pw) === u.hash){ entrarComo(u); return; }
+        render();
       };
     } catch(e){ box.innerHTML = `<div class="alert red">Não foi possível contactar o servidor: ${esc(e.message)}</div>`; }
   };
@@ -3141,7 +3299,7 @@ const REL_AUTO = {
     return L.join('\n'); },
   propostasSMPC(){ const R = relDados(), P = R.P;
     const f = [['sexo', P.filter(o => !o.sexo).length], ['escalão etário', P.filter(o => o.idade === '' || o.idade == null).length], ['destino', P.filter(o => !o.destino).length],
-      ['desfecho no PMA', P.filter(o => o.entradaPMA && !o.desfechoPMA).length], ['hora de chegada ao local', P.filter(o => o.meio && !o.horaChegada).length],
+      ['desfecho no PMA', P.filter(o => o.entradaPMA && !o.desfechoPMA).length], ['hora de chegada ao local', P.filter(o => o.meio && !o.horaChegada).length], ['hora de saída do local', P.filter(o => o.horaChegada && !o.hSaida && !o.hDisp).length],
       ['meio de evacuação', [...R.evacPMA, ...R.direto].filter(o => !o.meioEvac).length]].filter(x => x[1]);
     return f.length ? '• Registo de ocorrências. Reforçar o preenchimento dos campos que ficaram incompletos: ' + f.map(x => x[0] + ' (' + x[1] + ')').join(', ') + '.' : ''; },
   conclusao(){ const R = relDados(), ev = C().evento;
@@ -3397,7 +3555,7 @@ function construirRelatorio(){
   C2('Tempos médios');
   nota(null);
   const tm = k => per.map(p => fmtMd(R.doPer(P, p).map(o => c(o)[k]).filter(x => x != null)));
-  tab(['Indicador','Definição', ...pN], [['Tempo de resposta','Do registo da ocorrência à chegada do meio ao local — média (mediana)', ...tm('resposta')], ['Duração da ocorrência','Do registo ao encerramento — média (mediana)', ...tm('duracao')], ['Permanência no PMA','Da entrada à saída do PMA — média (mediana)', ...tm('permanencia')]]);
+  tab(['Indicador','Definição', ...pN], [['Tempo de resposta','Do registo da ocorrência à chegada do meio ao local — média (mediana)', ...tm('resposta')], ['Tempo no local','Da chegada do meio à saída do local — média (mediana)', ...tm('noLocal')], ['Duração da ocorrência','Do registo ao encerramento — média (mediana)', ...tm('duracao')], ['Permanência no PMA','Da entrada à saída do PMA — média (mediana)', ...tm('permanencia')]]);
   corpo(rr.temposNota);
   if (rr.condicionamento){ C2('Condicionamento do espaço público e apoio à decisão'); corpo(rr.condicionamento); }
 
@@ -3748,6 +3906,9 @@ document.addEventListener('change', async e => {
   if (t.dataset.a2 === 'estPer'){ S.estPer = t.value; redesenharMain(); }
   if (t.dataset.a2 === 'mapaF'){ S.mapaF = t.value; redesenharMain(); }
   if (t.dataset.a2 === 'mapaLocais'){ setCam('loc', t.checked); }
+  if (t.dataset.a2 === 'meuMeio'){ S.meuMeio = t.value; try { localStorage.setItem(chaveMeuMeio(), t.value); } catch(e){} render(); }
+  if (t.dataset.alerta){ C().alertas = { ...(C().alertas || {}), [t.dataset.alerta]: Math.max(0, Number(t.value) || 0) }; marcarCfg(); toast('Alerta atualizado.'); }
+  if (t.dataset.tpmeio && t.value){ const o = S.ev.registos.ocorrencias[t.dataset.tpmeio]; if (o && pode('meios')){ gravar('ocorrencias', { id: o.id, meio: t.value }, o); renderSuave(); } }
   if (t.dataset.a2 === 'posMeio'){ S.posMeio = t.value; redesenharMain(); }
   if (t.dataset.a2 === 'posLocal'){ S.posLocal = t.value; if (t.value) setCam('loc', true); redesenharMain(); }
   if (t.dataset.a2 === 'mudarEventoLogin'){ await carregarEvento(t.value); render(); }
@@ -3761,11 +3922,13 @@ document.addEventListener('submit', async e => {
   if (tipo === 'login'){
     const u = C().utilizadores.find(x => x.login === v.login.trim().toLowerCase());
     if (!u || hashPw(u.salt, v.pw) !== u.hash){ $('#loginErr').innerHTML = '<div class="alert red">Utilizador ou palavra-passe incorretos.</div>'; return; }
+    S.cred = { ev: S.ev.id, login: u.login, pw: v.pw }; S.pedidoPw = false;
+    if (S.ev.sync?.url) loginServidor(S.ev, u.login, v.pw).catch(() => {});
     entrarComo(u);
   } else if (tipo === 'primeiroAdmin'){
     if (v.pw.length < 4){ toast('A palavra-passe tem de ter pelo menos 4 caracteres.', true); return; }
     const salt = uid(), u = { id: uid(), nome: v.nome, login: v.login.trim().toLowerCase(), perfil: idPerfilAdmin(C()), posto: v.posto, salt, hash: hashPw(salt, v.pw) };
-    C().utilizadores.push(u); const cod = C().recuperacao ? null : definirCodigo(C()); marcarCfg(); await guardarJa(); entrarComo(u); if (cod) mostrarCodigo(cod);
+    C().utilizadores.push(u); S.cred = { ev: S.ev.id, login: u.login, pw: v.pw }; const cod = C().recuperacao ? null : definirCodigo(C()); marcarCfg(); await guardarJa(); entrarComo(u); if (cod) mostrarCodigo(cod);
   } else if (tipo === 'fita'){
     const h = normHora(v.hora); if (h === null){ toast('Hora inválida.', true); return; }
     if (!v.mensagem){ toast('Escreva a mensagem.', true); return; }
