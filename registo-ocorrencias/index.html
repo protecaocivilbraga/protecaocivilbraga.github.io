@@ -1030,7 +1030,7 @@ function configPadrao(){
     tiposAcesso: ['Transição','Corte móvel','Corte fixo','A confirmar','Delimitação'], acessos: [],
     estadosAchados: ['Em depósito','Devolvido','Entregue à PSP','Entregue à PM'],
     contactos: [], plantas: [], perfis: null,
-    mapa: { fundo:'voyager', urlCustom:'', atribCustom:'', centro:null, zoom:16, v2:true }, camadas: []
+    mapa: { fundo:'esri', urlCustom:'', atribCustom:'', centro:null, zoom:16, v2:true, v3:true }, camadas: []
   };
 }
 const PERMS = [['config','Configurar'],['abrir','Abrir ocorrências'],['ident','Identificação e local'],['meios','Meios'],['vitima','Vítima e destino'],['regPMA','Registo no PMA'],['encerrar','Encerrar'],['fita','Fita de tempo'],['achados','Achados'],['relatorio','Relatório final'],['eliminar','Eliminar']];
@@ -1050,8 +1050,8 @@ function completarConfig(c){
   if (!Array.isArray(c.perfis) || !c.perfis.length) c.perfis = perfisPadrao(c);
   const ant = { admin:'ccom', operador:'pco', consulta:'consulta' };
   for (const u of c.utilizadores) if (!c.perfis.some(p => p.id === u.perfil) && ant[u.perfil] && c.perfis.some(p => p.id === ant[u.perfil])) u.perfil = ant[u.perfil];
-  const m0 = c.mapa || {}; if (!m0.v2 && (!m0.fundo || m0.fundo === 'osm')) m0.fundo = 'voyager';
-  c.mapa = { ...configPadrao().mapa, ...m0, v2:true };
+  const m0 = c.mapa || {}; if (!m0.v3 && (!m0.fundo || ['osm','voyager','carto'].includes(m0.fundo))) m0.fundo = 'esri';
+  c.mapa = { ...configPadrao().mapa, ...m0, v2:true, v3:true };
   for (const pf of c.perfis) if (pf.relatorio === undefined) pf.relatorio = !!pf.config;
   return c;
 }
@@ -1209,10 +1209,12 @@ function clsAcesso(t){ const n = norm(t); if (n.includes('fixo')) return 'b-red'
    MAPA: fundo com cache local, camadas KML/KMZ, georreferenciação
    ========================================================================= */
 const FUNDOS = {
-  voyager:{ n:'Mapa de ruas (CARTO Voyager)', u:'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png', a:'© OpenStreetMap © CARTO', max:20 },
+  esri:   { n:'Mapa de ruas (Esri World Street Map)', u:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', a:'Mapa © Esri, HERE, Garmin, © OpenStreetMap', max:19 },
+  topo:   { n:'Mapa topográfico (Esri World Topo Map)', u:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', a:'Mapa © Esri, HERE, Garmin, © OpenStreetMap', max:19 },
+  voyager:{ n:'Mapa de ruas (CARTO Voyager; pode exigir chave)', u:'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png', a:'© OpenStreetMap © CARTO', max:20 },
   osm:    { n:'OpenStreetMap (pode recusar pedidos de aplicações)', u:'https://tile.openstreetmap.org/{z}/{x}/{y}.png', a:'© OpenStreetMap', max:19 },
   orto:   { n:'Ortofotomapa (Esri World Imagery)', u:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', a:'Imagem © Esri, Maxar, Earthstar Geographics', max:19 },
-  carto:  { n:'Mapa claro (CARTO)', u:'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', a:'© OpenStreetMap © CARTO', max:20 },
+  carto:  { n:'Mapa claro (CARTO; pode exigir chave)', u:'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', a:'© OpenStreetMap © CARTO', max:20 },
   custom: { n:'Servidor de mosaicos próprio (ex.: Município)' },
   nenhum: { n:'Sem fundo (só as camadas do evento)' }
 };
@@ -1236,17 +1238,25 @@ const CamadaCache = window.L ? L.TileLayer.extend({
     tileGet(url).then(b => {
       if (b) return mostrar(b);
       fetch(url, { mode:'cors' }).then(r => { if (!r.ok){ const e = new Error('recusado'); e.recusado = true; throw e; } return r.blob(); })
-        .then(b2 => { tilePut(url, b2); mostrar(b2); this._okN = (this._okN || 0) + 1; })
+        .then(b2 => { mostrar(b2); this._okN = (this._okN || 0) + 1; this._verificar(b2).then(bom => { if (bom) tilePut(url, b2); }); })
         .catch(err => { if (err.recusado){ this._falha(); fim(); return; } img.onload = () => { this._okN = (this._okN || 0) + 1; fim(); }; img.onerror = () => { if (navigator.onLine) this._falha(); fim(); }; img.src = url; });
     });
     return img;
+  },
+  /* alguns fornecedores respondem com uma imagem de aviso igual em todos os mosaicos («API KEY REQUIRED», «Access blocked»):
+     se os primeiros mosaicos diferentes forem todos iguais, trata-se como recusa */
+  async _verificar(b){
+    try { const u = new Uint8Array(await b.arrayBuffer()); let h = u.length; for (let i = 0; i < u.length; i += 7) h = (h * 31 + u[i]) >>> 0;
+      this._sig = this._sig || new Map(); this._sig.set(h, (this._sig.get(h) || 0) + 1); this._nF = (this._nF || 0) + 1;
+      if (this._nF >= 4 && this._sig.size === 1 && !this._avisou){ this._avisou = true; this.fire('fundofalhou'); return false; }
+      return this._nF > 4 || this._sig.size > 1 || this._sig.get(h) === 1; } catch(e){ return true; }
   },
   _falha(){ this._failN = (this._failN || 0) + 1; if (!this._okN && this._failN >= 3 && !this._avisou){ this._avisou = true; this.fire('fundofalhou'); } }
 }) : null;
 /* se o fornecedor recusar os pedidos (ex.: OpenStreetMap a partir de ficheiro local), passa ao seguinte */
 function ligarFundo(map, base){ base.on('fundofalhou', () => {
   const atual = S.fundoAlt || C().mapa.fundo; S.fundoFalhou = S.fundoFalhou || new Set(); S.fundoFalhou.add(atual);
-  const prox = ['voyager','orto','carto'].find(k => !S.fundoFalhou.has(k)); if (!prox) return;
+  const prox = ['esri','orto','topo'].find(k => !S.fundoFalhou.has(k)); if (!prox) return;
   S.fundoAlt = prox; toast(`O fornecedor do mapa «${FUNDOS[atual]?.n || 'próprio'}» recusou os pedidos. A usar «${FUNDOS[prox].n}».`);
   for (const m of Object.values(MAPAS)){ if (m._base){ m.removeLayer(m._base); } const nb = camadaFundo(); if (nb){ nb.addTo(m); nb.bringToBack(); m._base = nb; ligarFundo(m, nb); } }
 }); }
