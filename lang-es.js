@@ -18,7 +18,7 @@ c_bomb:"Bomberos",c_112:"Emergencia: llame al 112",c_local:"Contacto local (no e
 u_resp:"Responsable",u_hor:"Horario",u_note:"Información y apoyo local (no es una línea de emergencia). En una emergencia, llame al 112.",
 f_title:"Mi parroquia (con Unidad Local de Protección Civil)",f_choose:"Elija su parroquia…",f_hint:"Elija la parroquia para ver el contacto de su Unidad Local de Protección Civil.",
 i_now:"Instalar ahora",i_title:"Instale Braga Resiliente",i_text:"Tenga los avisos, los contactos de emergencia y sus kits siempre a mano, incluso sin internet.",i_later:"Ahora no",i_card_t:"Instale la aplicación",i_card_d:"Se queda en la pantalla de inicio y abre más rápido, incluso sin internet.",i_how:"Cómo instalar",
-i_ios1:"Abra esta página en <b>Safari</b> (si llegó desde WhatsApp, toque ⋯ y elija \"Abrir en Safari\").",i_ios2:"Toque <b>Compartir</b> (⬆️).",i_ios3:"Elija <b>Añadir a pantalla de inicio</b>.",
+i_ios1:"Abra esta página en <b>Safari</b> (si llegó desde WhatsApp, toque ⋯ y elija \"Abrir en Safari\").",i_ios2:"Toque <b>Compartir</b> (⬆️).",i_ios3:"Elija <b>Añadir a pantalla de inicio</b>.",i_iosx:"Toque <b>Compartir</b> (⬆️), en la barra de direcciones o en el menú del navegador.",
 i_and1:"Abra esta página en <b>Chrome</b> (si llegó desde WhatsApp, toque ⋮ y elija \"Abrir en Chrome\" o \"Abrir en el navegador\").",i_and2:"Toque el menú <b>⋮</b> de Chrome.",i_and3:"Elija <b>Instalar aplicación</b> (o <b>Añadir a pantalla de inicio</b>).",
 kit_title:"Kits de emergencia",kit_intro:"Prepárese para las primeras 72 horas sin depender de ayuda externa. Marque lo que ya tiene.",
 v_label:"Caducidad",v_expired:"Caducado",v_soon:"caduca en {0} día(s)",v_alert:"{0} artículo(s) a punto de caducar",

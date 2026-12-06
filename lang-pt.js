@@ -18,7 +18,7 @@ c_bomb:"Bombeiros",c_112:"Emergência: ligue 112",c_local:"Contacto local (não 
 u_resp:"Responsável",u_hor:"Horário",u_note:"Informação e apoio local (não é linha de emergência). Em emergência, ligue 112.",
 f_title:"A minha freguesia (com Unidade Local de Proteção Civil)",f_choose:"Escolha a sua freguesia…",f_hint:"Escolha a freguesia para ver o contacto da Unidade Local de Proteção Civil.",
 i_now:"Instalar agora",i_title:"Instale a Braga Resiliente",i_text:"Tenha os avisos, os contactos de emergência e os seus kits sempre à mão, mesmo sem internet.",i_later:"Agora não",i_card_t:"Instale a aplicação",i_card_d:"Fica no ecrã principal e abre mais depressa, mesmo sem internet.",i_how:"Como instalar",
-i_ios1:"Abra esta página no <b>Safari</b> (se veio do WhatsApp, toque em ⋯ e escolha \"Abrir no Safari\").",i_ios2:"Toque em <b>Partilhar</b> (⬆️).",i_ios3:"Escolha <b>Adicionar ao ecrã principal</b>.",
+i_ios1:"Abra esta página no <b>Safari</b> (se veio do WhatsApp, toque em ⋯ e escolha \"Abrir no Safari\").",i_ios2:"Toque em <b>Partilhar</b> (⬆️).",i_ios3:"Escolha <b>Adicionar ao ecrã principal</b>.",i_iosx:"Toque em <b>Partilhar</b> (⬆️), na barra de endereço ou no menu do navegador.",
 i_and1:"Abra esta página no <b>Chrome</b> (se veio do WhatsApp, toque em ⋮ e escolha \"Abrir no Chrome\" ou \"Abrir no browser\").",i_and2:"Toque no menu <b>⋮</b> do Chrome.",i_and3:"Escolha <b>Instalar aplicação</b> (ou <b>Adicionar ao ecrã principal</b>).",
 kit_title:"Kits de emergência",kit_intro:"Prepare-se para as primeiras 72 horas, sem depender de ajuda externa. Assinale o que já tem.",
 v_label:"Validade",v_expired:"Expirado",v_soon:"expira em {0} dia(s)",v_alert:"{0} item(ns) com validade a terminar",
