@@ -18,7 +18,7 @@ c_bomb:"Fire brigades",c_112:"Emergency: call 112",c_local:"Local number (not fo
 u_resp:"In charge",u_hor:"Hours",u_note:"Local information and support (not an emergency line). In an emergency, call 112.",
 f_title:"My parish (with Local Civil Protection Unit)",f_choose:"Choose your parish…",f_hint:"Choose your parish to see the contact of its Local Civil Protection Unit.",
 i_now:"Install now",i_title:"Install Braga Resiliente",i_text:"Keep the warnings, emergency contacts and your kits at hand, even without internet.",i_later:"Not now",i_card_t:"Install the app",i_card_d:"It stays on your home screen and opens faster, even without internet.",i_how:"How to install",
-i_ios1:"Open this page in <b>Safari</b> (if it came from WhatsApp, tap ⋯ and choose \"Open in Safari\").",i_ios2:"Tap <b>Share</b> (⬆️).",i_ios3:"Choose <b>Add to Home Screen</b>.",
+i_ios1:"Open this page in <b>Safari</b> (if it came from WhatsApp, tap ⋯ and choose \"Open in Safari\").",i_ios2:"Tap <b>Share</b> (⬆️).",i_ios3:"Choose <b>Add to Home Screen</b>.",i_iosx:"Tap <b>Share</b> (⬆️), in the address bar or in the browser menu.",
 i_and1:"Open this page in <b>Chrome</b> (if it came from WhatsApp, tap ⋮ and choose \"Open in Chrome\" or \"Open in browser\").",i_and2:"Tap the <b>⋮</b> menu in Chrome.",i_and3:"Choose <b>Install app</b> (or <b>Add to Home screen</b>).",
 kit_title:"Emergency kits",kit_intro:"Get ready for the first 72 hours without depending on outside help. Tick what you already have.",
 v_label:"Expiry",v_expired:"Expired",v_soon:"expires in {0} day(s)",v_alert:"{0} item(s) about to expire",
