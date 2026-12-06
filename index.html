@@ -157,7 +157,7 @@ input[type=text],input[type=tel],select{width:100%;padding:11px;border:1px solid
   <nav id="nav"></nav>
 </div>
 
-<script src="lang-pt.js?v=44"></script>
+<script src="lang-pt.js?v=45"></script>
 <script>
 /* ===== CONFIGURAÇÃO (editar aqui) ===== */
 const CFG={
@@ -224,7 +224,7 @@ function pickLang(){const s=S.lang;if(s&&LOC[s])return s;const n=(navigator.lang
 function t(k,...a){let v=L.ui&&L.ui[k];if(v==null)v=LANG.pt.ui[k];if(v==null)return k;return a.length?v.replace(/\{(\d+)\}/g,(m,i)=>a[i]!=null?a[i]:""):v}
 function rsk(k){const r=tx("risks",k);return r&&typeof r==="object"?r:null}
 function tx(sec,k){const d=L[sec]&&L[sec][k];return d!=null?d:((LANG.pt[sec]||{})[k]!=null?LANG.pt[sec][k]:k)}
-function loadLang(l){return new Promise(r=>{if(window.LANG[l])return r();const s=document.createElement("script");s.src="lang-"+l+".js?v=44";s.onload=r;s.onerror=r;document.head.appendChild(s)})}
+function loadLang(l){return new Promise(r=>{if(window.LANG[l])return r();const s=document.createElement("script");s.src="lang-"+l+".js?v=45";s.onload=r;s.onerror=r;document.head.appendChild(s)})}
 async function setLang(l){await loadLang(l);if(!window.LANG[l])l="pt";lang=l;L=LANG[l];S.lang=l;save();document.documentElement.lang=l;document.documentElement.dir=l==="ur"?"rtl":"ltr";$("#langCod").textContent=l.toUpperCase();relogio();fecharModal();render()}
 function abrirIdiomas(){abrirModal(`<h2>🌐 Language · Idioma</h2>${LANGS.map(x=>`<button class="btn ${x[0]===lang?'':'s'}" onclick="setLang('${x[0]}')">${x[0]===lang?"✓ ":""}${x[2]}</button>`).join("")}<p class="stat">${esc(t("lang_note"))}</p>`)}
 const fmt=(d,o)=>new Intl.DateTimeFormat(LOC[lang],Object.assign({timeZone:TZ},o)).format(d);
@@ -403,6 +403,7 @@ window.addEventListener("appinstalled",()=>{pedidoInstalar=null;fecharModal();re
 async function instalar(){if(!pedidoInstalar)return;pedidoInstalar.prompt();try{const r=await pedidoInstalar.userChoice;if(r&&r.outcome==="accepted"){fecharModal()}}catch(e){}pedidoInstalar=null;render()}
 function passosInstalar(){
   if(pedidoInstalar)return `<button class="btn" onclick="instalar()">${esc(t("i_now"))}</button>`;
+  if(ios()&&/CriOS|FxiOS|EdgiOS|OPiOS/i.test(navigator.userAgent))return `<ol><li>${t("i_iosx")}</li><li>${t("i_ios3")}</li></ol>`;
   return ios()?`<ol><li>${t("i_ios1")}</li><li>${t("i_ios2")}</li><li>${t("i_ios3")}</li></ol>`:`<ol><li>${t("i_and1")}</li><li>${t("i_and2")}</li><li>${t("i_and3")}</li></ol>`;
 }
 function popupInstalar(atualizar){
