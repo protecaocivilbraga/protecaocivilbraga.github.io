@@ -157,7 +157,7 @@ input[type=text],input[type=tel],select{width:100%;padding:11px;border:1px solid
   <nav id="nav"></nav>
 </div>
 
-<script src="lang-pt.js"></script>
+<script src="lang-pt.js?v=44"></script>
 <script>
 /* ===== CONFIGURAÇÃO (editar aqui) ===== */
 const CFG={
@@ -174,6 +174,7 @@ const CFG={
   CRUZ_VERMELHA_TEL:"253 208 870"  // Cruz Vermelha Portuguesa, Delegação de Braga
 };
 const TZ="Europe/Lisbon";
+const PPL={pt:"Política de privacidade",en:"Privacy policy",es:"Política de privacidad",fr:"Politique de confidentialité",hi:"गोपनीयता नीति",ne:"गोपनीयता नीति",ur:"رازداری کی پالیسی",zh:"隐私政策",uk:"Політика конфіденційності"};
 const LOC={pt:"pt-PT",en:"en-GB",es:"es-ES",fr:"fr-FR",hi:"hi-IN",zh:"zh-CN",ne:"hi-IN",ur:"ur-PK",uk:"uk-UA"};
 const LANGS=[["pt","PT","Português"],["en","EN","English"],["es","ES","Español"],["fr","FR","Français"],["hi","HI","हिन्दी"],["ne","NE","नेपाली"],["ur","UR","اردو"],["zh","ZH","中文（简体）"],["uk","UK","Українська"]];
 
@@ -223,7 +224,7 @@ function pickLang(){const s=S.lang;if(s&&LOC[s])return s;const n=(navigator.lang
 function t(k,...a){let v=L.ui&&L.ui[k];if(v==null)v=LANG.pt.ui[k];if(v==null)return k;return a.length?v.replace(/\{(\d+)\}/g,(m,i)=>a[i]!=null?a[i]:""):v}
 function rsk(k){const r=tx("risks",k);return r&&typeof r==="object"?r:null}
 function tx(sec,k){const d=L[sec]&&L[sec][k];return d!=null?d:((LANG.pt[sec]||{})[k]!=null?LANG.pt[sec][k]:k)}
-function loadLang(l){return new Promise(r=>{if(window.LANG[l])return r();const s=document.createElement("script");s.src="lang-"+l+".js";s.onload=r;s.onerror=r;document.head.appendChild(s)})}
+function loadLang(l){return new Promise(r=>{if(window.LANG[l])return r();const s=document.createElement("script");s.src="lang-"+l+".js?v=44";s.onload=r;s.onerror=r;document.head.appendChild(s)})}
 async function setLang(l){await loadLang(l);if(!window.LANG[l])l="pt";lang=l;L=LANG[l];S.lang=l;save();document.documentElement.lang=l;document.documentElement.dir=l==="ur"?"rtl":"ltr";$("#langCod").textContent=l.toUpperCase();relogio();fecharModal();render()}
 function abrirIdiomas(){abrirModal(`<h2>🌐 Language · Idioma</h2>${LANGS.map(x=>`<button class="btn ${x[0]===lang?'':'s'}" onclick="setLang('${x[0]}')">${x[0]===lang?"✓ ":""}${x[2]}</button>`).join("")}<p class="stat">${esc(t("lang_note"))}</p>`)}
 const fmt=(d,o)=>new Intl.DateTimeFormat(LOC[lang],Object.assign({timeZone:TZ},o)).format(d);
@@ -558,7 +559,7 @@ function home(){
    <button class="tile" onclick="go('queimas')"><span class="i">🔥</span><b>${esc(t("qm_t"))}</b><small>${esc(t("qm_s"))}</small></button>
    <button class="tile" onclick="go('freg')"><span class="i">${ICPC}</span><b>${esc(t("h_freg"))}</b><small>${esc(S.freg||t("h_freg_p"))}</small></button>
   </div>`+(standalone()?"":`<button class="avbtn i" onclick="instalarFechado=false;popupInstalar()"><span>📲 <b>${esc(t("i_card_t"))}</b></span><span class="chev">›</span></button>`)+
-  `<p class="foot">${esc(t("foot"))}<br><a href="privacidade.html">${esc(t("pp_link"))}</a></p>`;
+  `<p class="foot">${esc(t("foot"))}<br><a href="privacidade.html?l=${lang}">${esc(PPL[lang]||PPL.pt)}</a></p>`;
 }
 const ICPC='<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" style="display:block"><path d="M13 3.2 24 22.2H2Z" fill="#f58220" stroke="#f58220" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 9.2 18.6 19H7.4Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" opacity=".9"/></svg>';
 function linha(ic,nome,desc,tels,extra){
