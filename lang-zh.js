@@ -32,7 +32,7 @@ p_casa:"我的家",p_morada:"地址",p_morada_ph:"用于告知 112",p_mochila:"�
 ev_title:"如果必须离开家",ev_intro:"快速、有序撤离的步骤。",
 ev1:"关闭电、水和燃气",ev2:"带上背包和证件",ev3:"带上药物、手机和充电器",ev4:"通知邻居，尤其是老人",ev5:"锁好门，并按照当局的指示行动",ev6:"前往集合点，并通知外地联系人",
 card_btn:"应急卡（打印或保存为 PDF）",card_t:"家庭应急卡",card_112:"紧急电话",card_foot:"由 Braga Resiliente 应用生成。数据只保存在此设备上。",card_print:"打印 / 保存为 PDF",card_share:"分享",
-priv:"您在本应用中输入的数据仅保存在此设备上。",p_priv:"数据只保存在此设备上。",
+pp_link:"隐私政策",priv:"您在本应用中输入的数据仅保存在此设备上。",p_priv:"数据只保存在此设备上。",
 h_kits:"应急包",h_plan:"家庭应急计划",h_todo:"待填写",h_people:"{0} 人",h_guides:"该怎么做",h_guides_d:"事前、事中和事后",h_contacts:"实用联系方式",h_contacts_d:"消防、警察、医院…",
 foot:"辅助信息。不能替代官方预警或当局的指示。您的数据只保存在这部手机上。",
 c_intro:"遇到紧急情况请务必拨打 112：112 会转接消防、警察、GNR 和急救。以下号码用于非紧急联系。",c_pm:"市政警察",c_psp:"公共安全警察 (PSP)",c_hosp:"布拉加医院 (ULS Braga)",c_hosp_d:"医疗急救：请拨打 112。Sete Fontes, São Victor。",c_hosp_t:"总机（非紧急电话）",c_cv:"葡萄牙红十字会",c_cv_d:"布拉加分会。",c_noemerg:"非紧急电话",c_s24:"Saúde 24 (SNS 24)",c_s24_d:"健康咨询热线。",c_ulpc_d:"您所在教区的地方民防单位。",c_smpc:"布拉加民防",c_smpc_d:"信息与预防。",
