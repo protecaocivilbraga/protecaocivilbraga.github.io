@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-10T00:00",
+ "gerado": "2026-12-10T02:00",
  "fonte": "Serviço Municipal de Proteção Civil de Braga · consenso de 6 modelos (Open-Meteo)",
  "modelos": [
   "ecmwf_ifs025",
@@ -59,7 +59,7 @@
    "raj": 15,
    "tmax": 14,
    "tmin": 4,
-   "nuv": 13,
+   "nuv": 8,
    "wx": 0
   },
   {
@@ -70,7 +70,7 @@
    "max": 0,
    "prob": 0,
    "raj": 15,
-   "tmax": 13,
+   "tmax": 14,
    "tmin": 4,
    "nuv": 9,
    "wx": 0
