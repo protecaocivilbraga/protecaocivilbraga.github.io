@@ -1,0 +1,29 @@
+name: Vigia da previsão
+# Se o previsao.json (gravado pelo Apps Script do painel) tiver mais de 5 horas, abre um registo no GitHub; fecha-o quando a previsão voltar.
+on:
+  schedule:
+    - cron: '50 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TZ: Europe/Lisbon
+          TIT: Previsão da app sem atualização
+        run: |
+          G=$(python3 -c "import json;print(json.load(open('previsao.json'))['gerado'])")
+          H=$(( ( $(date +%s) - $(date -d "$G" +%s) ) / 3600 ))
+          N=$(gh issue list --state open --search "\"$TIT\" in:title" --json number --jq '.[0].number // empty')
+          echo "Gerada em $G, há $H h. Registo aberto: ${N:-nenhum}"
+          if [ "$H" -ge 5 ]; then
+            [ -n "$N" ] || gh issue create --title "$TIT" --body "A última previsão publicada é de $G (há $H horas). A app passa a usar a do IPMA às 8 horas. Verificar as execuções da função de PrevisaoApp.gs no Apps Script."
+          elif [ -n "$N" ]; then
+            gh issue close "$N" --comment "A previsão voltou a ser publicada ($G)."
+          fi
