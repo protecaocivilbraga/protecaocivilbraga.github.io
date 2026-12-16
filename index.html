@@ -157,7 +157,7 @@ input[type=text],input[type=tel],select{width:100%;padding:11px;border:1px solid
   <nav id="nav"></nav>
 </div>
 
-<script src="lang-pt.js?v=45"></script>
+<script src="lang-pt.js?v=46"></script>
 <script>
 /* ===== CONFIGURAÇÃO (editar aqui) ===== */
 const CFG={
@@ -224,13 +224,14 @@ function pickLang(){const s=S.lang;if(s&&LOC[s])return s;const n=(navigator.lang
 function t(k,...a){let v=L.ui&&L.ui[k];if(v==null)v=LANG.pt.ui[k];if(v==null)return k;return a.length?v.replace(/\{(\d+)\}/g,(m,i)=>a[i]!=null?a[i]:""):v}
 function rsk(k){const r=tx("risks",k);return r&&typeof r==="object"?r:null}
 function tx(sec,k){const d=L[sec]&&L[sec][k];return d!=null?d:((LANG.pt[sec]||{})[k]!=null?LANG.pt[sec][k]:k)}
-function loadLang(l){return new Promise(r=>{if(window.LANG[l])return r();const s=document.createElement("script");s.src="lang-"+l+".js?v=45";s.onload=r;s.onerror=r;document.head.appendChild(s)})}
+function loadLang(l){return new Promise(r=>{if(window.LANG[l])return r();const s=document.createElement("script");s.src="lang-"+l+".js?v=46";s.onload=r;s.onerror=r;document.head.appendChild(s)})}
 async function setLang(l){await loadLang(l);if(!window.LANG[l])l="pt";lang=l;L=LANG[l];S.lang=l;save();document.documentElement.lang=l;document.documentElement.dir=l==="ur"?"rtl":"ltr";$("#langCod").textContent=l.toUpperCase();relogio();fecharModal();render()}
 function abrirIdiomas(){abrirModal(`<h2>🌐 Language · Idioma</h2>${LANGS.map(x=>`<button class="btn ${x[0]===lang?'':'s'}" onclick="setLang('${x[0]}')">${x[0]===lang?"✓ ":""}${x[2]}</button>`).join("")}<p class="stat">${esc(t("lang_note"))}</p>`)}
 const fmt=(d,o)=>new Intl.DateTimeFormat(LOC[lang],Object.assign({timeZone:TZ},o)).format(d);
 const agoraNaive=()=>new Date().toLocaleString("sv-SE",{timeZone:TZ}).replace(" ","T").slice(0,16);
 const hm=ts=>ts?fmt(new Date(ts),{hour:"2-digit",minute:"2-digit"}):"";
 const dhm=s=>{try{return fmt(new Date(s),{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return s}};
+const hmd=ts=>!ts?"":new Date(ts).toLocaleDateString("sv-SE",{timeZone:TZ})===hoje()?hm(ts):dhm(ts); // hora; se não for de hoje, leva também o dia
 const dmy=s=>{try{return fmt(new Date(s+"T12:00:00"),{day:"2-digit",month:"2-digit",year:"numeric"})}catch(e){return s}};
 const hoje=()=>agoraNaive().slice(0,10);
 const dias=d=>Math.round((new Date(d+"T00:00:00")-new Date(hoje()+"T00:00:00"))/86400000);
@@ -254,19 +255,19 @@ async function carregar(){
     getJSON("previsao.json?t="+Date.now())
   ]);
   let falhou=false;
-  if(a.status==="fulfilled"&&Array.isArray(a.value)){W.ipma=a.value.filter(x=>x.idAreaAviso===CFG.AREA_IPMA).map(x=>({tipo:x.awarenessTypeName,nivel:x.awarenessLevelID,inicio:x.startTime,fim:x.endTime,texto:x.text||""}))}else falhou=true;
+  if(a.status==="fulfilled"&&Array.isArray(a.value)){W.ipma=a.value.filter(x=>x.idAreaAviso===CFG.AREA_IPMA).map(x=>({tipo:x.awarenessTypeName,nivel:x.awarenessLevelID,inicio:x.startTime,fim:x.endTime,texto:x.text||""}));W.tsI=Date.now();W.ipmaOk=true}else{falhou=true;W.ipmaOk=false}
   if(m.status==="fulfilled"&&m.value&&m.value.daily){W.meteo=m.value.daily}
   const pi=ip.status==="fulfilled"?prevIpma(ip.value):null;
   const pcc=pc.status==="fulfilled"?prevCcom(pc.value):null;
   W.prev=pcc||(pi&&pi.length>=3?pi:prevOM(W.meteo));if(!W.prev)falhou=true;
   const rc=[r0,r1].map(x=>{try{const d=x.status==="fulfilled"&&x.value,n=d&&d.local&&d.local[CFG.DICO]&&d.local[CFG.DICO].data.rcm;return n>=1&&n<=5?{d:d.dataPrev,n:n}:null}catch(e){return null}});
   if(rc[0]||rc[1])W.rcm=rc;
-  if(v.status==="fulfilled"){W.mun=v.value}
+  W.munOk=v.status==="fulfilled"&&!!v.value&&Array.isArray(v.value.avisos);if(W.munOk)W.mun=v.value;else falhou=true;
   if(u.status==="fulfilled"){W.ulpc=u.value}
   if(bb.status==="fulfilled"){W.bomb=bb.value}
   W.offline=falhou;W.loading=false;
   if(!falhou)W.ts=Date.now();
-  try{localStorage.setItem("bp_cache",JSON.stringify({ipma:W.ipma,meteo:W.meteo,prev:W.prev,rcm:W.rcm,mun:W.mun,ulpc:W.ulpc,bomb:W.bomb,ts:W.ts}))}catch(e){}
+  try{localStorage.setItem("bp_cache",JSON.stringify({ipma:W.ipma,meteo:W.meteo,prev:W.prev,rcm:W.rcm,mun:W.mun,ulpc:W.ulpc,bomb:W.bomb,ts:W.ts,tsI:W.tsI}))}catch(e){}
   render();
 }
 /* ===== PREVISÃO (IPMA, 5 dias; Open-Meteo só se o IPMA falhar) ===== */
@@ -329,11 +330,15 @@ function avTxt(a){
   const m=a.modelo&&L.avm&&L.avm[a.modelo];if(m)return{t:m.t,x:m.x,pt:false};
   return{t:a.titulo,x:a.texto||"",pt:true}}
 function cardMun(a){const c={vermelho:"r",laranja:"o",amarelo:"y"}[String(a.nivel||"").toLowerCase()]||"i",v=avTxt(a);return `<div class="alert ${c}"><b>📣 ${esc(v.t)}</b>${esc(v.x)}<br><small>${esc(t("mun_nome"))}${W.mun&&W.mun.atualizado?" · "+dhm(W.mun.atualizado):""}${v.pt?" · "+esc(t("mun_pt")):""}</small></div>`}
+/* "Sem avisos" a verde só aparece quando a fonte respondeu agora. Sem resposta: aviso de indisponível e, se houver, a hora dos dados guardados. */
+const guardado=()=>W.ipma&&(W.tsI||W.ts)?t("meteo_cached",hmd(W.tsI||W.ts)):"";
+const semIpma=()=>`<div class="alert i"><b>${esc(t("av_off_t"))}</b>${guardado()?esc(guardado())+"<br>":""}${esc(t("av_off"))} <a href="https://www.ipma.pt" target="_blank" rel="noopener">ipma.pt</a>.</div>`;
 function blocoAvisos(){
-  const M=avisosMun(),I=avisosIpma();
-  let h=M.map(cardMun).join("")+I.map(cardAviso).join("");
-  if(!h){h=W.ipma||W.mun?`<div class="alert g"><b>${esc(t("av_none_t"))}</b>${esc(t("av_none"))}</div>`:(W.loading?`<div class="alert i"><b>${esc(t("av_load"))}</b></div>`:`<div class="alert i"><b>${esc(t("av_off_t"))}</b>${esc(t("av_off"))} <a href="https://www.ipma.pt" target="_blank" rel="noopener">ipma.pt</a>.</div>`)}
-  return h;
+  const M=avisosMun(),I=avisosIpma(),h=M.map(cardMun).join("")+I.map(cardAviso).join("");
+  if(W.loading)return h||`<div class="alert i"><b>${esc(t("av_load"))}</b></div>`;
+  if(!W.ipmaOk)return h+semIpma();
+  if(h)return h;
+  return W.munOk?`<div class="alert g"><b>${esc(t("av_none_t"))}</b>${esc(t("av_none"))}</div>`:`<div class="alert i"><b>${esc(t("av_none_ipma"))}</b>${esc(t("mun_off"))}</div>`;
 }
 const bbTipo=c=>({sapadores:"bb_sap",voluntarios:"bb_vol"}[c.id])?t({sapadores:"bb_sap",voluntarios:"bb_vol"}[c.id]):"";
 const bbNota=n=>n==="Telefone / Emergência"?t("bb_nota_tel"):n;
@@ -373,13 +378,15 @@ function cardFreguesia(){
   ${sel?ulpcInfo(sel):`<p class="mut" style="margin-top:8px">${esc(t("f_hint"))}</p>`}</div>`}
 function btnIpma(){
   const I=avisosIpma();let c="g",tt=t("ipma_none");
-  if(!W.ipma){c="i";tt=W.loading?t("ipma_load"):t("ipma_off")}
-  else if(I.length){const mx=Math.max(...I.map(a=>NIVEL[a.nivel].n));c=["","y","o","r"][mx];tt=(I.length>1?t("ipma_n",I.length):t("ipma_n1",I.length))+" · "+t(["","lvl_y","lvl_o","lvl_r"][mx])}
+  if(!W.ipmaOk&&!I.length){c="i";tt=W.loading?t("ipma_load"):guardado()||t("ipma_off")}
+  else if(I.length){const mx=Math.max(...I.map(a=>NIVEL[a.nivel].n));c=["","y","o","r"][mx];tt=(I.length>1?t("ipma_n",I.length):t("ipma_n1",I.length))+" · "+t(["","lvl_y","lvl_o","lvl_r"][mx]);if(!W.ipmaOk&&!W.loading)tt+=" · "+guardado()}
   return `<button class="avbtn ${c}" onclick="abrirAvisos()"><span>⚠️ <b>${esc(t("ipma_t"))}</b><br><small>${esc(tt)}</small></span><span class="chev">›</span></button>`}
 function abrirAvisos(){
   const I=avisosIpma();
   let h=I.map(cardAviso).join("");
-  if(!h)h=W.ipma?`<div class="alert g"><b>${esc(t("av_none_t"))}</b>${esc(t("av_none_ipma"))}</div>`:`<div class="alert i"><b>${esc(t("av_off_t"))}</b>${esc(t("av_off"))} <a href="https://www.ipma.pt" target="_blank" rel="noopener">ipma.pt</a>.</div>`;
+  if(W.loading)h=h||`<div class="alert i"><b>${esc(t("av_load"))}</b></div>`;
+  else if(!W.ipmaOk)h+=semIpma();
+  else if(!h)h=`<div class="alert g"><b>${esc(t("av_none_t"))}</b>${esc(t("av_none_ipma"))}</div>`;
   abrirModal(`<h2>⚠️ ${esc(t("ipma_modal"))}</h2>${h}<p class="stat">${W.ts?esc(t("upd",hm(W.ts)))+" ":""}${esc(t("fonte"))}</p><button class="btn s" onclick="fecharModal()">${esc(t("close"))}</button>`)}
 function abrirModal(h){fecharModal();const m=document.createElement("div");m.className="modal";m.id="modal";m.onclick=e=>{if(e.target===m)fecharModal()};m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${h}</div>`;document.body.appendChild(m)}
 function fecharModal(){const m=$("#modal");if(m)m.remove()}
@@ -391,7 +398,7 @@ function blocoMeteo(){
     const vento=x.src==="ipma"?(x.vcls?`💨 ${SETA[x.vdir]||""} ${esc(t("wind_"+x.vcls))}`:""):(x.raj!=null?`💨 ${Math.round(x.raj)} km/h`:"");
     return `<div><div class="d">${esc(nomeDia(x.data,i))}</div><div class="e">${w[0]}</div><div class="t">${Math.round(x.tmax)}° <small>${Math.round(x.tmin)}°</small></div><div class="p">${esc(w[1]?t(w[1]):"—")}<br>${chuva}${mm}<br>${vento}</div></div>`};
   const fonte=t({ipma:"meteo_foot_ipma",ccom:"meteo_foot_ccom"}[P[0].src]||"meteo_foot_om");
-  return `<div class="card"><h3>${esc(t("meteo_t"))}</h3><div class="wx">${P.map(dia).join("")}</div><p class="stat">${esc(W.offline?t("meteo_cached",hm(W.ts)):t("upd",hm(W.ts)))} ${esc(fonte)}</p></div>`+
+  return `<div class="card"><h3>${esc(t("meteo_t"))}</h3><div class="wx">${P.map(dia).join("")}</div><p class="stat">${esc(W.offline?t("meteo_cached",hmd(W.ts)):t("upd",hm(W.ts)))} ${esc(fonte)}</p></div>`+
     `<div class="card"><h3>🔥 ${esc(t("rcm_t"))}</h3>${blocoRcm()}</div>`;
 }
 
@@ -596,7 +603,7 @@ function warn(){
   return `<div class="card"><h2>${esc(t("nav_warn"))}</h2><p class="mut">${esc(t("w_intro"))}</p></div>`+blocoAvisos()+`<div class="card"><h3>🔥 ${esc(t("rcm_t"))}</h3>${blocoRcm()}</div>`+
   `<button class="btn s" onclick="carregar()">${esc(W.loading?t("w_updating"):t("w_update"))}</button>
   <button class="btn" onclick="go('contactos')">📞 ${esc(t("h_contacts"))}</button>
-  <p class="foot">${W.ts?esc(t("w_last",hm(W.ts)))+" ":""}${esc(t("w_sources"))}</p>`;
+  <p class="foot">${W.ts?esc(t("w_last",hmd(W.ts)))+" ":""}${esc(t("w_sources"))}</p>`;
 }
 
 /* ===== GUIAS ===== */
