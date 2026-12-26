@@ -54,6 +54,19 @@ s:[
 ["Vos droits",["La Municipalité ne traitant aucune donnée personnelle par cette application, elle ne détient aucune donnée vous concernant à consulter, rectifier ou effacer. Pour toute question, contactez le SMPC à l'adresse indiquée ci-dessus. Vous pouvez aussi introduire une réclamation auprès de l'autorité portugaise de protection des données, la CNPD ({CNPD})."]],
 ["Modifications",["Si l'application venait à traiter des données personnelles, cette politique serait mise à jour avant l'entrée en vigueur de ce changement."]]
 ]},
+de:{dir:"ltr",title:"Datenschutzerklärung",sub:"Braga Resiliente · Zivilschutz der Stadt Braga",upd:"Letzte Aktualisierung",back:"← Zurück zur App",note:"Dies ist eine Übersetzung zur Information. Im Zweifel gilt die portugiesische Fassung.",
+s:[
+["Verantwortliche Stelle",["Die App Braga Resiliente wird von der Stadt Braga über den Städtischen Zivilschutzdienst (SMPC) bereitgestellt. Kontakt für Datenschutzfragen: {EMAIL} · {TEL}."]],
+["Die App erhebt keine personenbezogenen Daten",["Es gibt keine Registrierung, kein Benutzerkonto, keine an die Stadt gesendeten Formulare, keine Werbung und keine Statistik- oder Tracking-Werkzeuge. Die Stadt erhält und speichert keine Informationen darüber, wer die App nutzt."]],
+["Was auf Ihrem Telefon gespeichert wird",["Was Sie in die App eingeben, wird nur im Speicher des Browsers auf Ihrem Gerät abgelegt und an niemanden gesendet:",
+ ["Familien-Notfallplan (Personen, Notizen, Kontakte, Treffpunkte und Angaben zur Wohnung);","Listen und Haltbarkeitsdaten der Notfallsets;","gewählte Gemeinde, Sprache und Design (hell oder dunkel);","eine Kopie der letzten Warnungen und der letzten Vorhersage, damit Sie sie offline ansehen können."],
+ "Um diese Daten zu löschen, deinstallieren Sie die App oder löschen Sie die Websitedaten in den Browsereinstellungen."]],
+["Standort",["Der Standort wird nur abgefragt, wenn Sie bei den Treffpunkten auf „{NEAR}“ oder „{HERE}“ tippen. Im ersten Fall wird er nur auf diesem Bildschirm verwendet und nicht gespeichert; im zweiten wird er nur auf Ihrem Telefon gespeichert. Er wird nie an die Stadt oder an Dritte gesendet. Sie können die Berechtigung verweigern und alle übrigen Funktionen weiter nutzen."]],
+["Verbindungen zu anderen Diensten",["Um Warnungen und Vorhersagen anzuzeigen, ruft das Telefon direkt öffentliche Datendienste ab: das IPMA (api.ipma.pt) und, falls dieses nicht verfügbar ist, Open-Meteo (api.open-meteo.com). Die App wird auf GitHub Pages gehostet. Wie bei jeder Webseite erhalten diese Dienste die IP-Adresse und die technischen Browserdaten, die für die Antwort nötig sind, gemäß ihren eigenen Datenschutzbestimmungen. Die App sendet ihnen keine personenbezogenen Daten von Ihnen.",
+ "Wenn Sie auf eine Telefonnummer, eine E-Mail-Adresse oder „{ROUTE}“ tippen, öffnet die App Telefon, E-Mail oder Karte Ihres Geräts. Ab dann gelten die Regeln dieser Dienste."]],
+["Ihre Rechte",["Da die Stadt über diese App keine personenbezogenen Daten verarbeitet, liegen ihr keine Daten von Ihnen vor, die eingesehen, berichtigt oder gelöscht werden könnten. Bei Fragen wenden Sie sich an den SMPC unter der oben genannten E-Mail-Adresse. Sie können sich auch bei der portugiesischen Datenschutzbehörde CNPD beschweren ({CNPD})."]],
+["Änderungen",["Sollte die App künftig personenbezogene Daten verarbeiten, wird diese Erklärung vor Inkrafttreten der Änderung aktualisiert."]]
+]},
 uk:{dir:"ltr",title:"Політика конфіденційності",sub:"Braga Resiliente · Муніципальний цивільний захист Браги",upd:"Останнє оновлення",back:"← Повернутися до застосунку",note:"Це переклад для зручності. У разі розбіжностей переважає португальська версія.",
 s:[
 ["Хто відповідає",["Застосунок Braga Resiliente надає муніципалітет Браги через Муніципальну службу цивільного захисту (SMPC). Контакт із питань конфіденційності: {EMAIL} · {TEL}."]],
