@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-31T23:00",
+ "gerado": "2027-01-01T00:00",
  "fonte": "Serviço Municipal de Proteção Civil de Braga · consenso de 6 modelos (Open-Meteo)",
  "modelos": [
   "ecmwf_ifs025",
@@ -11,26 +11,13 @@
  ],
  "dias": [
   {
-   "data": "2026-12-31",
-   "n": 6,
-   "mm": 0,
-   "min": 0,
-   "max": 0.1,
-   "prob": 0,
-   "raj": 10,
-   "tmax": 11,
-   "tmin": 6,
-   "nuv": 47,
-   "wx": 2
-  },
-  {
    "data": "2027-01-01",
    "n": 6,
    "mm": 6.2,
-   "min": 3.7,
+   "min": 4.2,
    "max": 21.3,
    "prob": 100,
-   "raj": 45,
+   "raj": 44,
    "tmax": 12,
    "tmin": 7,
    "nuv": 100,
@@ -40,7 +27,7 @@
    "data": "2027-01-02",
    "n": 6,
    "mm": 26.7,
-   "min": 21.2,
+   "min": 23,
    "max": 55,
    "prob": 100,
    "raj": 57,
@@ -52,28 +39,41 @@
   {
    "data": "2027-01-03",
    "n": 6,
-   "mm": 13.6,
+   "mm": 12.1,
    "min": 5.9,
    "max": 22.9,
-   "prob": 97,
+   "prob": 96,
    "raj": 55,
    "tmax": 14,
-   "tmin": 8,
+   "tmin": 9,
    "nuv": 100,
    "wx": 65
   },
   {
    "data": "2027-01-04",
    "n": 6,
-   "mm": 2.3,
+   "mm": 2.1,
    "min": 0.3,
    "max": 5.2,
    "prob": 68,
    "raj": 43,
    "tmax": 14,
    "tmin": 10,
-   "nuv": 88,
+   "nuv": 94,
    "wx": 63
+  },
+  {
+   "data": "2027-01-05",
+   "n": 6,
+   "mm": 0,
+   "min": 0,
+   "max": 0.2,
+   "prob": 2,
+   "raj": 22,
+   "tmax": 15,
+   "tmin": 7,
+   "nuv": 38,
+   "wx": 1
   }
  ]
 }
